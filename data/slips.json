@@ -3337,5 +3337,205 @@
         "joint_probability": 0.6098360655737705
       }
     ]
+  },
+  {
+    "date": "2026-12-05",
+    "generated_at": "2026-11-30T20:03:12+00:00",
+    "stake": 10.0,
+    "fixture_count": 9,
+    "bets": [
+      {
+        "kind": "banker",
+        "title": "Banker of the Day",
+        "stake": 10.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "d9b748c2294aa4a1c25edef3545c3dc1",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Leeds United",
+            "away_team": "Ipswich Town",
+            "kickoff": "2026-12-05T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Leeds United",
+            "odds": 1.5,
+            "fair_probability": 0.6221653026800774,
+            "price_source": "skybet",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 1.5,
+        "joint_probability": 0.6221653026800774
+      },
+      {
+        "kind": "underdog_acca",
+        "title": "Opponents 4/1+ Acca",
+        "stake": 1.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "88d35821624d281c227d9e8d6aa4e2b8",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Bournemouth",
+            "away_team": "Hull City",
+            "kickoff": "2026-12-05T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Bournemouth",
+            "odds": 1.4,
+            "fair_probability": 0.670391061452514,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "d9b748c2294aa4a1c25edef3545c3dc1",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Leeds United",
+            "away_team": "Ipswich Town",
+            "kickoff": "2026-12-05T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Leeds United",
+            "odds": 1.5,
+            "fair_probability": 0.6221653026800774,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "fead8c029f933d58e55e0bd36236e87e",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Manchester United",
+            "away_team": "Coventry City",
+            "kickoff": "2026-12-05T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Manchester United",
+            "odds": 1.44,
+            "fair_probability": 0.6480218281036835,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "1cebdfac10276220d4f277893d8399dd",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Middlesbrough",
+            "away_team": "Derby County",
+            "kickoff": "2026-12-05T12:30:00+00:00",
+            "market": "h2h",
+            "label": "Middlesbrough",
+            "odds": 1.22,
+            "fair_probability": 0.7635381181722072,
+            "price_source": "skybet",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 3.69,
+        "joint_probability": 0.2063737048390872
+      },
+      {
+        "kind": "double",
+        "title": "Banker Double",
+        "stake": 5.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "fead8c029f933d58e55e0bd36236e87e",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Manchester United",
+            "away_team": "Coventry City",
+            "kickoff": "2026-12-05T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Manchester United or Draw",
+            "odds": 1.11,
+            "fair_probability": 0.8444747612551159,
+            "price_source": "derived",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "88d35821624d281c227d9e8d6aa4e2b8",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Bournemouth",
+            "away_team": "Hull City",
+            "kickoff": "2026-12-05T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Bournemouth",
+            "odds": 1.4,
+            "fair_probability": 0.670391061452514,
+            "price_source": "skybet",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 1.55,
+        "joint_probability": 0.5661283315676755
+      },
+      {
+        "kind": "treble",
+        "title": "Treble",
+        "stake": 4.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "7a1cb61ea8f8e0a94c96605c8e4cd82e",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Charlton Athletic",
+            "away_team": "Birmingham City",
+            "kickoff": "2026-12-05T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Charlton Athletic or Draw",
+            "odds": 1.84,
+            "fair_probability": 0.5007315288953914,
+            "price_source": "derived",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "47b25d2b3edf82a1a3bdbf41648b98ac",
+            "league_key": "soccer_england_league2",
+            "league_short": "L2",
+            "home_team": "Tranmere Rovers",
+            "away_team": "Salford City",
+            "kickoff": "2026-12-05T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Salford City or Draw",
+            "odds": 1.26,
+            "fair_probability": 0.7111299915038234,
+            "price_source": "derived",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "3b10815af0b27dcbff9406abab23e683",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Portsmouth",
+            "away_team": "West Bromwich Albion",
+            "kickoff": "2026-12-05T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "West Bromwich Albion or Draw",
+            "odds": 1.32,
+            "fair_probability": 0.7011828180120356,
+            "price_source": "derived",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 3.06,
+        "joint_probability": 0.24968082952006396
+      }
+    ]
   }
 ]
