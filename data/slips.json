@@ -3340,9 +3340,9 @@
   },
   {
     "date": "2026-12-05",
-    "generated_at": "2026-11-30T20:03:12+00:00",
+    "generated_at": "2026-12-02T04:10:02+00:00",
     "stake": 10.0,
-    "fixture_count": 9,
+    "fixture_count": 12,
     "bets": [
       {
         "kind": "banker",
@@ -3354,22 +3354,22 @@
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "d9b748c2294aa4a1c25edef3545c3dc1",
-            "league_key": "soccer_epl",
-            "league_short": "PL",
-            "home_team": "Leeds United",
-            "away_team": "Ipswich Town",
+            "fixture_id": "79bd0d859c55622d70299089ee2d8d78",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Stoke City",
+            "away_team": "Queens Park Rangers",
             "kickoff": "2026-12-05T15:00:00+00:00",
-            "market": "h2h",
-            "label": "Leeds United",
-            "odds": 1.5,
-            "fair_probability": 0.6221653026800774,
-            "price_source": "skybet",
+            "market": "double_chance",
+            "label": "Queens Park Rangers or Draw",
+            "odds": 1.52,
+            "fair_probability": 0.6120401337792643,
+            "price_source": "derived",
             "result": "pending"
           }
         ],
-        "combined_odds": 1.5,
-        "joint_probability": 0.6221653026800774
+        "combined_odds": 1.52,
+        "joint_probability": 0.6120401337792643
       },
       {
         "kind": "underdog_acca",
@@ -3403,8 +3403,8 @@
             "kickoff": "2026-12-05T15:00:00+00:00",
             "market": "h2h",
             "label": "Leeds United",
-            "odds": 1.5,
-            "fair_probability": 0.6221653026800774,
+            "odds": 1.44,
+            "fair_probability": 0.6410256410256411,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3431,14 +3431,14 @@
             "kickoff": "2026-12-05T12:30:00+00:00",
             "market": "h2h",
             "label": "Middlesbrough",
-            "odds": 1.22,
-            "fair_probability": 0.7635381181722072,
+            "odds": 1.25,
+            "fair_probability": 0.7509881422924901,
             "price_source": "skybet",
             "result": "pending"
           }
         ],
-        "combined_odds": 3.69,
-        "joint_probability": 0.2063737048390872
+        "combined_odds": 3.63,
+        "joint_probability": 0.20913481257093627
       },
       {
         "kind": "double",
@@ -3464,22 +3464,22 @@
             "result": "pending"
           },
           {
-            "fixture_id": "88d35821624d281c227d9e8d6aa4e2b8",
-            "league_key": "soccer_epl",
-            "league_short": "PL",
-            "home_team": "Bournemouth",
-            "away_team": "Hull City",
+            "fixture_id": "79bd0d859c55622d70299089ee2d8d78",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Stoke City",
+            "away_team": "Queens Park Rangers",
             "kickoff": "2026-12-05T15:00:00+00:00",
-            "market": "h2h",
-            "label": "Bournemouth",
-            "odds": 1.4,
-            "fair_probability": 0.670391061452514,
-            "price_source": "skybet",
+            "market": "double_chance",
+            "label": "Stoke City or Draw",
+            "odds": 1.37,
+            "fair_probability": 0.6789297658862876,
+            "price_source": "derived",
             "result": "pending"
           }
         ],
-        "combined_odds": 1.55,
-        "joint_probability": 0.5661283315676755
+        "combined_odds": 1.52,
+        "joint_probability": 0.5733390519558145
       },
       {
         "kind": "treble",
@@ -3490,6 +3490,20 @@
         "note": null,
         "unavailable_reason": null,
         "legs": [
+          {
+            "fixture_id": "63464fd06ff621c032eee43679a0acc7",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Wolverhampton Wanderers",
+            "away_team": "Southampton",
+            "kickoff": "2026-12-05T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Wolverhampton Wanderers or Draw",
+            "odds": 1.2,
+            "fair_probability": 0.77803738317757,
+            "price_source": "derived",
+            "result": "pending"
+          },
           {
             "fixture_id": "7a1cb61ea8f8e0a94c96605c8e4cd82e",
             "league_key": "soccer_efl_champ",
@@ -3505,36 +3519,22 @@
             "result": "pending"
           },
           {
-            "fixture_id": "47b25d2b3edf82a1a3bdbf41648b98ac",
-            "league_key": "soccer_england_league2",
-            "league_short": "L2",
-            "home_team": "Tranmere Rovers",
-            "away_team": "Salford City",
+            "fixture_id": "88d35821624d281c227d9e8d6aa4e2b8",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Bournemouth",
+            "away_team": "Hull City",
             "kickoff": "2026-12-05T15:00:00+00:00",
-            "market": "double_chance",
-            "label": "Salford City or Draw",
-            "odds": 1.26,
-            "fair_probability": 0.7111299915038234,
-            "price_source": "derived",
-            "result": "pending"
-          },
-          {
-            "fixture_id": "3b10815af0b27dcbff9406abab23e683",
-            "league_key": "soccer_efl_champ",
-            "league_short": "CH",
-            "home_team": "Portsmouth",
-            "away_team": "West Bromwich Albion",
-            "kickoff": "2026-12-05T15:00:00+00:00",
-            "market": "double_chance",
-            "label": "West Bromwich Albion or Draw",
-            "odds": 1.32,
-            "fair_probability": 0.7011828180120356,
-            "price_source": "derived",
+            "market": "h2h",
+            "label": "Bournemouth",
+            "odds": 1.4,
+            "fair_probability": 0.670391061452514,
+            "price_source": "skybet",
             "result": "pending"
           }
         ],
-        "combined_odds": 3.06,
-        "joint_probability": 0.24968082952006396
+        "combined_odds": 3.09,
+        "joint_probability": 0.26117621122878715
       }
     ]
   }
