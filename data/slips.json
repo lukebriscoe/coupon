@@ -3340,9 +3340,9 @@
   },
   {
     "date": "2026-12-05",
-    "generated_at": "2026-12-02T04:10:02+00:00",
+    "generated_at": "2026-12-03T08:49:15+00:00",
     "stake": 10.0,
-    "fixture_count": 12,
+    "fixture_count": 13,
     "bets": [
       {
         "kind": "banker",
@@ -3390,7 +3390,7 @@
             "market": "h2h",
             "label": "Bournemouth",
             "odds": 1.4,
-            "fair_probability": 0.670391061452514,
+            "fair_probability": 0.6690140845070423,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3403,8 +3403,8 @@
             "kickoff": "2026-12-05T15:00:00+00:00",
             "market": "h2h",
             "label": "Leeds United",
-            "odds": 1.44,
-            "fair_probability": 0.6410256410256411,
+            "odds": 1.4,
+            "fair_probability": 0.6550951847704367,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3417,8 +3417,8 @@
             "kickoff": "2026-12-05T15:00:00+00:00",
             "market": "h2h",
             "label": "Manchester United",
-            "odds": 1.44,
-            "fair_probability": 0.6480218281036835,
+            "odds": 1.5,
+            "fair_probability": 0.6226415094339622,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3437,8 +3437,8 @@
             "result": "pending"
           }
         ],
-        "combined_odds": 3.63,
-        "joint_probability": 0.20913481257093627
+        "combined_odds": 3.67,
+        "joint_probability": 0.20493249058521268
       },
       {
         "kind": "double",
@@ -3458,28 +3458,28 @@
             "kickoff": "2026-12-05T15:00:00+00:00",
             "market": "double_chance",
             "label": "Manchester United or Draw",
-            "odds": 1.11,
-            "fair_probability": 0.8444747612551159,
+            "odds": 1.12,
+            "fair_probability": 0.830188679245283,
             "price_source": "derived",
             "result": "pending"
           },
           {
-            "fixture_id": "79bd0d859c55622d70299089ee2d8d78",
-            "league_key": "soccer_efl_champ",
-            "league_short": "CH",
-            "home_team": "Stoke City",
-            "away_team": "Queens Park Rangers",
+            "fixture_id": "47b25d2b3edf82a1a3bdbf41648b98ac",
+            "league_key": "soccer_england_league2",
+            "league_short": "L2",
+            "home_team": "Tranmere Rovers",
+            "away_team": "Salford City",
             "kickoff": "2026-12-05T15:00:00+00:00",
             "market": "double_chance",
-            "label": "Stoke City or Draw",
-            "odds": 1.37,
-            "fair_probability": 0.6789297658862876,
+            "label": "Salford City or Draw",
+            "odds": 1.34,
+            "fair_probability": 0.6919275123558484,
             "price_source": "derived",
             "result": "pending"
           }
         ],
-        "combined_odds": 1.52,
-        "joint_probability": 0.5733390519558145
+        "combined_odds": 1.5,
+        "joint_probability": 0.5744303876161759
       },
       {
         "kind": "treble",
@@ -3491,31 +3491,31 @@
         "unavailable_reason": null,
         "legs": [
           {
+            "fixture_id": "66e6aff88c4b9266f79311633a888b57",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Cardiff City",
+            "away_team": "Lincoln City",
+            "kickoff": "2026-12-05T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Cardiff City or Draw",
+            "odds": 1.21,
+            "fair_probability": 0.7684647674913787,
+            "price_source": "derived",
+            "result": "pending"
+          },
+          {
             "fixture_id": "63464fd06ff621c032eee43679a0acc7",
             "league_key": "soccer_efl_champ",
             "league_short": "CH",
             "home_team": "Wolverhampton Wanderers",
             "away_team": "Southampton",
             "kickoff": "2026-12-05T15:00:00+00:00",
-            "market": "double_chance",
-            "label": "Wolverhampton Wanderers or Draw",
-            "odds": 1.2,
-            "fair_probability": 0.77803738317757,
-            "price_source": "derived",
-            "result": "pending"
-          },
-          {
-            "fixture_id": "7a1cb61ea8f8e0a94c96605c8e4cd82e",
-            "league_key": "soccer_efl_champ",
-            "league_short": "CH",
-            "home_team": "Charlton Athletic",
-            "away_team": "Birmingham City",
-            "kickoff": "2026-12-05T15:00:00+00:00",
-            "market": "double_chance",
-            "label": "Charlton Athletic or Draw",
-            "odds": 1.84,
-            "fair_probability": 0.5007315288953914,
-            "price_source": "derived",
+            "market": "h2h",
+            "label": "Wolverhampton Wanderers",
+            "odds": 1.83,
+            "fair_probability": 0.5056726094003241,
+            "price_source": "skybet",
             "result": "pending"
           },
           {
@@ -3528,13 +3528,13 @@
             "market": "h2h",
             "label": "Bournemouth",
             "odds": 1.4,
-            "fair_probability": 0.670391061452514,
+            "fair_probability": 0.6690140845070423,
             "price_source": "skybet",
             "result": "pending"
           }
         ],
-        "combined_odds": 3.09,
-        "joint_probability": 0.26117621122878715
+        "combined_odds": 3.1,
+        "joint_probability": 0.2599732429571126
       }
     ]
   }
