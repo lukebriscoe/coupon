@@ -3348,7 +3348,7 @@
         "kind": "banker",
         "title": "Banker of the Day",
         "stake": 10.0,
-        "status": "pending",
+        "status": "lost",
         "returns": 0.0,
         "note": null,
         "unavailable_reason": null,
@@ -3365,7 +3365,7 @@
             "odds": 1.5,
             "fair_probability": 0.625,
             "price_source": "derived",
-            "result": "pending"
+            "result": "lost"
           }
         ],
         "combined_odds": 1.5,
@@ -3444,7 +3444,7 @@
         "kind": "double",
         "title": "Banker Double",
         "stake": 5.0,
-        "status": "pending",
+        "status": "lost",
         "returns": 0.0,
         "note": null,
         "unavailable_reason": null,
@@ -3461,7 +3461,7 @@
             "odds": 1.19,
             "fair_probability": 0.7990056309372,
             "price_source": "derived",
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "7a1cb61ea8f8e0a94c96605c8e4cd82e",
@@ -3475,7 +3475,7 @@
             "odds": 1.27,
             "fair_probability": 0.7476882430647291,
             "price_source": "derived",
-            "result": "pending"
+            "result": "lost"
           }
         ],
         "combined_odds": 1.51,
@@ -3485,7 +3485,7 @@
         "kind": "treble",
         "title": "Treble",
         "stake": 4.0,
-        "status": "pending",
+        "status": "lost",
         "returns": 0.0,
         "note": null,
         "unavailable_reason": null,
@@ -3502,7 +3502,7 @@
             "odds": 1.2,
             "fair_probability": 0.7832570115541938,
             "price_source": "derived",
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "79bd0d859c55622d70299089ee2d8d78",
@@ -3516,7 +3516,7 @@
             "odds": 1.5,
             "fair_probability": 0.625,
             "price_source": "derived",
-            "result": "pending"
+            "result": "lost"
           },
           {
             "fixture_id": "c1b32a69a95876364c09e6c6fbae8a18",
@@ -3530,7 +3530,7 @@
             "odds": 1.67,
             "fair_probability": 0.5716905706876048,
             "price_source": "skybet",
-            "result": "pending"
+            "result": "lost"
           }
         ],
         "combined_odds": 3.01,
