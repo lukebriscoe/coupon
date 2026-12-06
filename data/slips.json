@@ -3540,7 +3540,7 @@
   },
   {
     "date": "2026-12-12",
-    "generated_at": "2026-12-06T14:58:10+00:00",
+    "generated_at": "2026-12-06T16:53:00+00:00",
     "stake": 10.0,
     "fixture_count": 29,
     "bets": [
@@ -3577,7 +3577,7 @@
         "stake": 1.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "All 9 legs landing is a 1.54% shot \u2014 this is a lottery ticket, not a strategy. The same 9 selections as an \u201cany 6 from 9\u201d system bet (84 lines) pays out 55.6% of the time, which keeps the idea intact at a realistic hit rate.",
+        "note": "All 9 legs landing is a 1.49% shot \u2014 this is a lottery ticket, not a strategy. The same 9 selections as an \u201cany 6 from 9\u201d system bet (84 lines) pays out 55.1% of the time, which keeps the idea intact at a realistic hit rate.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -3702,13 +3702,13 @@
             "market": "h2h",
             "label": "Oxford United",
             "odds": 1.5,
-            "fair_probability": 0.6176089211618258,
+            "fair_probability": 0.5970149253731343,
             "price_source": "skybet",
             "result": "pending"
           }
         ],
         "combined_odds": 29.38,
-        "joint_probability": 0.015408655289356246
+        "joint_probability": 0.014894858012041245
       },
       {
         "kind": "double",
@@ -3720,36 +3720,36 @@
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "f18814d57080af9a6c6d54bf197a27c6",
-            "league_key": "soccer_england_league1",
-            "league_short": "L1",
-            "home_team": "Doncaster Rovers",
-            "away_team": "Bromley FC",
+            "fixture_id": "6531f078db2bf0b53d3ea3c067f0ea9d",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Liverpool",
+            "away_team": "Leeds United",
             "kickoff": "2026-12-12T15:00:00+00:00",
             "market": "double_chance",
-            "label": "Doncaster Rovers or Draw",
-            "odds": 1.15,
-            "fair_probability": 0.8046721929163527,
+            "label": "Liverpool or Draw",
+            "odds": 1.2,
+            "fair_probability": 0.7777777777777779,
             "price_source": "derived",
             "result": "pending"
           },
           {
-            "fixture_id": "d9f62b82a8fc709d3ee2614151fd480e",
+            "fixture_id": "915b369b1db29a7b9c83e91b29f5b160",
             "league_key": "soccer_efl_champ",
             "league_short": "CH",
-            "home_team": "Charlton Athletic",
-            "away_team": "Swansea City",
+            "home_team": "Sheffield United",
+            "away_team": "Burnley",
             "kickoff": "2026-12-12T15:00:00+00:00",
             "market": "double_chance",
-            "label": "Swansea City or Draw",
-            "odds": 1.31,
-            "fair_probability": 0.7123287671232876,
+            "label": "Sheffield United or Draw",
+            "odds": 1.29,
+            "fair_probability": 0.725609756097561,
             "price_source": "derived",
             "result": "pending"
           }
         ],
-        "combined_odds": 1.51,
-        "joint_probability": 0.5731911511184978
+        "combined_odds": 1.55,
+        "joint_probability": 0.5643631436314364
       },
       {
         "kind": "treble",
