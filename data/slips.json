@@ -3537,5 +3537,275 @@
         "joint_probability": 0.2798629049565531
       }
     ]
+  },
+  {
+    "date": "2026-12-12",
+    "generated_at": "2026-12-06T02:32:04+00:00",
+    "stake": 10.0,
+    "fixture_count": 29,
+    "bets": [
+      {
+        "kind": "banker",
+        "title": "Banker of the Day",
+        "stake": 10.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "6fb96e16be971464e556f512e0941572",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Wolverhampton Wanderers",
+            "away_team": "Millwall",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Wolverhampton Wanderers",
+            "odds": 1.5,
+            "fair_probability": 0.6221653026800774,
+            "price_source": "skybet",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 1.5,
+        "joint_probability": 0.6221653026800774
+      },
+      {
+        "kind": "underdog_acca",
+        "title": "Opponents 4/1+ Acca",
+        "stake": 1.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": "All 9 legs landing is a 1.59% shot \u2014 this is a lottery ticket, not a strategy. The same 9 selections as an \u201cany 6 from 9\u201d system bet (84 lines) pays out 56.2% of the time, which keeps the idea intact at a realistic hit rate.",
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "6f104e29ae14ebba34d3b1059afbb51b",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Manchester City",
+            "away_team": "Chelsea",
+            "kickoff": "2026-12-12T17:30:00+00:00",
+            "market": "h2h",
+            "label": "Manchester City",
+            "odds": 1.5,
+            "fair_probability": 0.6204238921001927,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "4a78f8f8558fc3875cacace824040b2d",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Preston North End",
+            "away_team": "Middlesbrough",
+            "kickoff": "2026-12-12T12:30:00+00:00",
+            "market": "h2h",
+            "label": "Middlesbrough",
+            "odds": 1.44,
+            "fair_probability": 0.639599555061179,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "7fd23ab13f7ad1d3f392e42c97dc0049",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Queens Park Rangers",
+            "away_team": "Watford",
+            "kickoff": "2026-12-12T12:30:00+00:00",
+            "market": "h2h",
+            "label": "Queens Park Rangers",
+            "odds": 1.53,
+            "fair_probability": 0.6088400411164703,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "84c43a2160635de73e52a0f3e7c9a456",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "West Ham United",
+            "away_team": "Bristol City",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "h2h",
+            "label": "West Ham United",
+            "odds": 1.4,
+            "fair_probability": 0.6635474266269673,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "6fb96e16be971464e556f512e0941572",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Wolverhampton Wanderers",
+            "away_team": "Millwall",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Wolverhampton Wanderers",
+            "odds": 1.5,
+            "fair_probability": 0.6221653026800774,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "775dd969ed55feff5544b3a10f9212d3",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Bradford City",
+            "away_team": "Wimbledon",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Bradford City",
+            "odds": 1.44,
+            "fair_probability": 0.6434584204004554,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "93b14477081e262bf54aae9d824f0e3c",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Huddersfield Town",
+            "away_team": "Leyton Orient",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Huddersfield Town",
+            "odds": 1.44,
+            "fair_probability": 0.6480218281036835,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "d20e4b35f8c02538b92010c7e6e029f9",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Luton",
+            "away_team": "Wigan Athletic",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Luton",
+            "odds": 1.44,
+            "fair_probability": 0.6410256410256411,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "91a2d2128840ca3b74220f8dfaff7046",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Oxford United",
+            "away_team": "Blackpool",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Oxford United",
+            "odds": 1.5,
+            "fair_probability": 0.5970149253731343,
+            "price_source": "skybet",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 31.08,
+        "joint_probability": 0.01591652822874397
+      },
+      {
+        "kind": "double",
+        "title": "Banker Double",
+        "stake": 5.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "775dd969ed55feff5544b3a10f9212d3",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Bradford City",
+            "away_team": "Wimbledon",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Bradford City or Draw",
+            "odds": 1.08,
+            "fair_probability": 0.8574492114805146,
+            "price_source": "derived",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "84c43a2160635de73e52a0f3e7c9a456",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "West Ham United",
+            "away_team": "Bristol City",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "h2h",
+            "label": "West Ham United",
+            "odds": 1.4,
+            "fair_probability": 0.6635474266269673,
+            "price_source": "skybet",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 1.51,
+        "joint_probability": 0.5689582177412177
+      },
+      {
+        "kind": "treble",
+        "title": "Treble",
+        "stake": 4.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "6531f078db2bf0b53d3ea3c067f0ea9d",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Liverpool",
+            "away_team": "Leeds United",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Liverpool",
+            "odds": 1.8,
+            "fair_probability": 0.5239520958083832,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "60f451039cddfb79a57c480b1f9b4d06",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Blackburn Rovers",
+            "away_team": "Derby County",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Blackburn Rovers or Draw",
+            "odds": 1.3,
+            "fair_probability": 0.7176749703440095,
+            "price_source": "derived",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "915b369b1db29a7b9c83e91b29f5b160",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Sheffield United",
+            "away_team": "Burnley",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Sheffield United or Draw",
+            "odds": 1.29,
+            "fair_probability": 0.725609756097561,
+            "price_source": "derived",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 3.02,
+        "joint_probability": 0.2728490809371622
+      }
+    ]
   }
 ]
