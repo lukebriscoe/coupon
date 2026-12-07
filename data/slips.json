@@ -3540,7 +3540,7 @@
   },
   {
     "date": "2026-12-12",
-    "generated_at": "2026-12-06T16:53:00+00:00",
+    "generated_at": "2026-12-07T02:42:58+00:00",
     "stake": 10.0,
     "fixture_count": 29,
     "bets": [
@@ -3554,22 +3554,22 @@
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "6fb96e16be971464e556f512e0941572",
-            "league_key": "soccer_efl_champ",
-            "league_short": "CH",
-            "home_team": "Wolverhampton Wanderers",
-            "away_team": "Millwall",
+            "fixture_id": "801891db3ea7475f18fd0a6454759397",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Fulham",
+            "away_team": "Brentford",
             "kickoff": "2026-12-12T15:00:00+00:00",
-            "market": "h2h",
-            "label": "Wolverhampton Wanderers",
-            "odds": 1.5,
-            "fair_probability": 0.6221653026800774,
-            "price_source": "skybet",
+            "market": "double_chance",
+            "label": "Fulham or Draw",
+            "odds": 1.54,
+            "fair_probability": 0.6074738563711155,
+            "price_source": "derived",
             "result": "pending"
           }
         ],
-        "combined_odds": 1.5,
-        "joint_probability": 0.6221653026800774
+        "combined_odds": 1.54,
+        "joint_probability": 0.6074738563711155
       },
       {
         "kind": "underdog_acca",
@@ -3577,7 +3577,7 @@
         "stake": 1.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "All 9 legs landing is a 1.49% shot \u2014 this is a lottery ticket, not a strategy. The same 9 selections as an \u201cany 6 from 9\u201d system bet (84 lines) pays out 55.1% of the time, which keeps the idea intact at a realistic hit rate.",
+        "note": "All 9 legs landing is a 1.47% shot \u2014 this is a lottery ticket, not a strategy. The same 9 selections as an \u201cany 6 from 9\u201d system bet (84 lines) pays out 54.8% of the time, which keeps the idea intact at a realistic hit rate.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -3589,8 +3589,8 @@
             "kickoff": "2026-12-12T17:30:00+00:00",
             "market": "h2h",
             "label": "Manchester City",
-            "odds": 1.5,
-            "fair_probability": 0.6204238921001927,
+            "odds": 1.53,
+            "fair_probability": 0.6129597197898424,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3707,8 +3707,8 @@
             "result": "pending"
           }
         ],
-        "combined_odds": 29.38,
-        "joint_probability": 0.014894858012041245
+        "combined_odds": 29.97,
+        "joint_probability": 0.014715661517264538
       },
       {
         "kind": "double",
@@ -3728,28 +3728,28 @@
             "kickoff": "2026-12-12T15:00:00+00:00",
             "market": "double_chance",
             "label": "Liverpool or Draw",
-            "odds": 1.2,
-            "fair_probability": 0.7777777777777779,
+            "odds": 1.22,
+            "fair_probability": 0.766839378238342,
             "price_source": "derived",
             "result": "pending"
           },
           {
-            "fixture_id": "915b369b1db29a7b9c83e91b29f5b160",
-            "league_key": "soccer_efl_champ",
-            "league_short": "CH",
-            "home_team": "Sheffield United",
-            "away_team": "Burnley",
+            "fixture_id": "560832ee5c67bfbbf4142b911f5023f4",
+            "league_key": "soccer_england_league2",
+            "league_short": "L2",
+            "home_team": "Bristol Rovers",
+            "away_team": "Accrington Stanley",
             "kickoff": "2026-12-12T15:00:00+00:00",
             "market": "double_chance",
-            "label": "Sheffield United or Draw",
-            "odds": 1.29,
-            "fair_probability": 0.725609756097561,
+            "label": "Bristol Rovers or Draw",
+            "odds": 1.23,
+            "fair_probability": 0.75,
             "price_source": "derived",
             "result": "pending"
           }
         ],
-        "combined_odds": 1.55,
-        "joint_probability": 0.5643631436314364
+        "combined_odds": 1.5,
+        "joint_probability": 0.5751295336787565
       },
       {
         "kind": "treble",
@@ -3761,17 +3761,31 @@
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "6531f078db2bf0b53d3ea3c067f0ea9d",
-            "league_key": "soccer_epl",
-            "league_short": "PL",
-            "home_team": "Liverpool",
-            "away_team": "Leeds United",
+            "fixture_id": "560832ee5c67bfbbf4142b911f5023f4",
+            "league_key": "soccer_england_league2",
+            "league_short": "L2",
+            "home_team": "Bristol Rovers",
+            "away_team": "Accrington Stanley",
             "kickoff": "2026-12-12T15:00:00+00:00",
             "market": "h2h",
-            "label": "Liverpool",
-            "odds": 1.8,
-            "fair_probability": 0.5185185185185186,
+            "label": "Bristol Rovers",
+            "odds": 1.85,
+            "fair_probability": 0.5,
             "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "915b369b1db29a7b9c83e91b29f5b160",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Sheffield United",
+            "away_team": "Burnley",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Sheffield United or Draw",
+            "odds": 1.25,
+            "fair_probability": 0.7425876010781671,
+            "price_source": "derived",
             "result": "pending"
           },
           {
@@ -3787,24 +3801,45 @@
             "fair_probability": 0.7176749703440095,
             "price_source": "derived",
             "result": "pending"
-          },
+          }
+        ],
+        "combined_odds": 3.01,
+        "joint_probability": 0.26646826729080136
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "generated_at": "2026-12-07T02:42:58+00:00",
+    "stake": 10.0,
+    "fixture_count": 6,
+    "bets": [
+      {
+        "kind": "sunday_banker",
+        "title": "Sunday Banker",
+        "stake": 10.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
           {
-            "fixture_id": "915b369b1db29a7b9c83e91b29f5b160",
-            "league_key": "soccer_efl_champ",
-            "league_short": "CH",
-            "home_team": "Sheffield United",
-            "away_team": "Burnley",
-            "kickoff": "2026-12-12T15:00:00+00:00",
+            "fixture_id": "34d1c7380c6c304f12e434c3c87e430f",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Sunderland",
+            "away_team": "Nottingham Forest",
+            "kickoff": "2026-12-13T14:00:00+00:00",
             "market": "double_chance",
-            "label": "Sheffield United or Draw",
-            "odds": 1.29,
-            "fair_probability": 0.725609756097561,
+            "label": "Sunderland or Draw",
+            "odds": 1.52,
+            "fair_probability": 0.6013716245177883,
             "price_source": "derived",
             "result": "pending"
           }
         ],
-        "combined_odds": 3.02,
-        "joint_probability": 0.2700195349126287
+        "combined_odds": 1.52,
+        "joint_probability": 0.6013716245177883
       }
     ]
   }
