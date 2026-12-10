@@ -3540,7 +3540,7 @@
   },
   {
     "date": "2026-12-12",
-    "generated_at": "2026-12-09T22:13:03+00:00",
+    "generated_at": "2026-12-10T23:52:22+00:00",
     "stake": 10.0,
     "fixture_count": 29,
     "bets": [
@@ -3554,22 +3554,22 @@
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "0d60c6ac43379c1c70560c09bf60c69b",
-            "league_key": "soccer_efl_champ",
-            "league_short": "CH",
-            "home_team": "Portsmouth",
-            "away_team": "Birmingham City",
+            "fixture_id": "91a2d2128840ca3b74220f8dfaff7046",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Oxford United",
+            "away_team": "Blackpool",
             "kickoff": "2026-12-12T15:00:00+00:00",
-            "market": "double_chance",
-            "label": "Portsmouth or Draw",
+            "market": "h2h",
+            "label": "Oxford United",
             "odds": 1.53,
-            "fair_probability": 0.608303549164658,
-            "price_source": "derived",
+            "fair_probability": 0.6088400411164703,
+            "price_source": "skybet",
             "result": "pending"
           }
         ],
         "combined_odds": 1.53,
-        "joint_probability": 0.608303549164658
+        "joint_probability": 0.6088400411164703
       },
       {
         "kind": "underdog_acca",
@@ -3577,7 +3577,7 @@
         "stake": 1.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "All 8 legs landing is a 2.73% shot \u2014 this is a lottery ticket, not a strategy. The same 8 selections as an \u201cany 5 from 8\u201d system bet (56 lines) pays out 68.0% of the time, which keeps the idea intact at a realistic hit rate.",
+        "note": "All 8 legs landing is a 2.87% shot \u2014 this is a lottery ticket, not a strategy. The same 8 selections as an \u201cany 5 from 8\u201d system bet (56 lines) pays out 68.9% of the time, which keeps the idea intact at a realistic hit rate.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -3590,7 +3590,7 @@
             "market": "h2h",
             "label": "Middlesbrough",
             "odds": 1.44,
-            "fair_probability": 0.639599555061179,
+            "fair_probability": 0.6438969764837627,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3604,7 +3604,7 @@
             "market": "h2h",
             "label": "Queens Park Rangers",
             "odds": 1.5,
-            "fair_probability": 0.6221653026800774,
+            "fair_probability": 0.6176089211618258,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3632,7 +3632,7 @@
             "market": "h2h",
             "label": "Wolverhampton Wanderers",
             "odds": 1.44,
-            "fair_probability": 0.6449948400412796,
+            "fair_probability": 0.6500776404176282,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3646,7 +3646,7 @@
             "market": "h2h",
             "label": "Bradford City",
             "odds": 1.44,
-            "fair_probability": 0.6359043646830759,
+            "fair_probability": 0.6434584204004554,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3660,7 +3660,7 @@
             "market": "h2h",
             "label": "Huddersfield Town",
             "odds": 1.44,
-            "fair_probability": 0.636766334440753,
+            "fair_probability": 0.6480218281036835,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3674,7 +3674,7 @@
             "market": "h2h",
             "label": "Luton",
             "odds": 1.44,
-            "fair_probability": 0.632183908045977,
+            "fair_probability": 0.6410256410256411,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3687,14 +3687,14 @@
             "kickoff": "2026-12-12T15:00:00+00:00",
             "market": "h2h",
             "label": "Oxford United",
-            "odds": 1.5,
-            "fair_probability": 0.6086956521739131,
+            "odds": 1.53,
+            "fair_probability": 0.6088400411164703,
             "price_source": "skybet",
             "result": "pending"
           }
         ],
-        "combined_odds": 18.95,
-        "joint_probability": 0.02727514789259071
+        "combined_odds": 19.33,
+        "joint_probability": 0.028692296060342903
       },
       {
         "kind": "double",
@@ -3714,28 +3714,28 @@
             "kickoff": "2026-12-12T15:00:00+00:00",
             "market": "double_chance",
             "label": "Sheffield United or Draw",
-            "odds": 1.2,
-            "fair_probability": 0.77803738317757,
+            "odds": 1.22,
+            "fair_probability": 0.7754491017964071,
             "price_source": "derived",
             "result": "pending"
           },
           {
-            "fixture_id": "0c1d69e65a94e406d7363cfd06eee19b",
-            "league_key": "soccer_england_league1",
-            "league_short": "L1",
-            "home_team": "Milton Keynes Dons",
-            "away_team": "Cambridge United",
+            "fixture_id": "560832ee5c67bfbbf4142b911f5023f4",
+            "league_key": "soccer_england_league2",
+            "league_short": "L2",
+            "home_team": "Bristol Rovers",
+            "away_team": "Accrington Stanley",
             "kickoff": "2026-12-12T15:00:00+00:00",
             "market": "double_chance",
-            "label": "Milton Keynes Dons or Draw",
-            "odds": 1.25,
-            "fair_probability": 0.7371660104736057,
+            "label": "Bristol Rovers or Draw",
+            "odds": 1.23,
+            "fair_probability": 0.75,
             "price_source": "derived",
             "result": "pending"
           }
         ],
         "combined_odds": 1.5,
-        "joint_probability": 0.5735427137563334
+        "joint_probability": 0.5815868263473054
       },
       {
         "kind": "treble",
@@ -3753,24 +3753,10 @@
             "home_team": "Sheffield United",
             "away_team": "Burnley",
             "kickoff": "2026-12-12T15:00:00+00:00",
-            "market": "h2h",
-            "label": "Sheffield United",
-            "odds": 1.75,
-            "fair_probability": 0.5327102803738317,
-            "price_source": "skybet",
-            "result": "pending"
-          },
-          {
-            "fixture_id": "60f451039cddfb79a57c480b1f9b4d06",
-            "league_key": "soccer_efl_champ",
-            "league_short": "CH",
-            "home_team": "Blackburn Rovers",
-            "away_team": "Derby County",
-            "kickoff": "2026-12-12T15:00:00+00:00",
             "market": "double_chance",
-            "label": "Blackburn Rovers or Draw",
-            "odds": 1.3,
-            "fair_probability": 0.7145712572456526,
+            "label": "Sheffield United or Draw",
+            "odds": 1.22,
+            "fair_probability": 0.7754491017964071,
             "price_source": "derived",
             "result": "pending"
           },
@@ -3783,14 +3769,28 @@
             "kickoff": "2026-12-12T15:00:00+00:00",
             "market": "double_chance",
             "label": "Swansea City or Draw",
-            "odds": 1.32,
-            "fair_probability": 0.7084164339848424,
+            "odds": 1.34,
+            "fair_probability": 0.6988727858293076,
             "price_source": "derived",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "560832ee5c67bfbbf4142b911f5023f4",
+            "league_key": "soccer_england_league2",
+            "league_short": "L2",
+            "home_team": "Bristol Rovers",
+            "away_team": "Accrington Stanley",
+            "kickoff": "2026-12-12T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Bristol Rovers",
+            "odds": 1.85,
+            "fair_probability": 0.5,
+            "price_source": "skybet",
             "result": "pending"
           }
         ],
-        "combined_odds": 3.0,
-        "joint_probability": 0.26966541352807244
+        "combined_odds": 3.02,
+        "joint_probability": 0.2709701370206447
       }
     ]
   },
