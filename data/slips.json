@@ -3548,8 +3548,8 @@
         "kind": "banker",
         "title": "Banker of the Day",
         "stake": 10.0,
-        "status": "pending",
-        "returns": 0.0,
+        "status": "won",
+        "returns": 15.3,
         "note": null,
         "unavailable_reason": null,
         "legs": [
@@ -3565,7 +3565,7 @@
             "odds": 1.53,
             "fair_probability": 0.6088400411164703,
             "price_source": "skybet",
-            "result": "pending"
+            "result": "won"
           }
         ],
         "combined_odds": 1.53,
@@ -3575,7 +3575,7 @@
         "kind": "underdog_acca",
         "title": "Opponents 4/1+ Acca",
         "stake": 1.0,
-        "status": "pending",
+        "status": "lost",
         "returns": 0.0,
         "note": "All 8 legs landing is a 2.72% shot \u2014 this is a lottery ticket, not a strategy. The same 8 selections as an \u201cany 5 from 8\u201d system bet (56 lines) pays out 67.9% of the time, which keeps the idea intact at a realistic hit rate.",
         "unavailable_reason": null,
@@ -3592,7 +3592,7 @@
             "odds": 1.5,
             "fair_probability": 0.631578947368421,
             "price_source": "skybet",
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "7fd23ab13f7ad1d3f392e42c97dc0049",
@@ -3606,7 +3606,7 @@
             "odds": 1.53,
             "fair_probability": 0.6175562417291575,
             "price_source": "skybet",
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "84c43a2160635de73e52a0f3e7c9a456",
@@ -3620,7 +3620,7 @@
             "odds": 1.44,
             "fair_probability": 0.6554307116104868,
             "price_source": "skybet",
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "6fb96e16be971464e556f512e0941572",
@@ -3634,7 +3634,7 @@
             "odds": 1.44,
             "fair_probability": 0.6523212470349035,
             "price_source": "skybet",
-            "result": "pending"
+            "result": "lost"
           },
           {
             "fixture_id": "775dd969ed55feff5544b3a10f9212d3",
@@ -3648,7 +3648,7 @@
             "odds": 1.44,
             "fair_probability": 0.6457564575645757,
             "price_source": "skybet",
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "93b14477081e262bf54aae9d824f0e3c",
@@ -3662,7 +3662,7 @@
             "odds": 1.44,
             "fair_probability": 0.6480218281036835,
             "price_source": "skybet",
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "d20e4b35f8c02538b92010c7e6e029f9",
@@ -3676,7 +3676,7 @@
             "odds": 1.44,
             "fair_probability": 0.6410256410256411,
             "price_source": "skybet",
-            "result": "pending"
+            "result": "lost"
           },
           {
             "fixture_id": "91a2d2128840ca3b74220f8dfaff7046",
@@ -3690,7 +3690,7 @@
             "odds": 1.53,
             "fair_probability": 0.6088400411164703,
             "price_source": "skybet",
-            "result": "pending"
+            "result": "won"
           }
         ],
         "combined_odds": 21.74,
@@ -3700,8 +3700,8 @@
         "kind": "double",
         "title": "Banker Double",
         "stake": 5.0,
-        "status": "pending",
-        "returns": 0.0,
+        "status": "won",
+        "returns": 7.5,
         "note": null,
         "unavailable_reason": null,
         "legs": [
@@ -3717,7 +3717,7 @@
             "odds": 1.09,
             "fair_probability": 0.8651685393258426,
             "price_source": "derived",
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "4b99ef01e2c5054e2cb9fd33a30da55d",
@@ -3731,7 +3731,7 @@
             "odds": 1.38,
             "fair_probability": 0.6776237623762376,
             "price_source": "derived",
-            "result": "pending"
+            "result": "won"
           }
         ],
         "combined_odds": 1.5,
@@ -3741,7 +3741,7 @@
         "kind": "treble",
         "title": "Treble",
         "stake": 4.0,
-        "status": "pending",
+        "status": "lost",
         "returns": 0.0,
         "note": null,
         "unavailable_reason": null,
@@ -3758,7 +3758,7 @@
             "odds": 1.22,
             "fair_probability": 0.7660738714090287,
             "price_source": "derived",
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "84c43a2160635de73e52a0f3e7c9a456",
@@ -3772,7 +3772,7 @@
             "odds": 1.44,
             "fair_probability": 0.6554307116104868,
             "price_source": "skybet",
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "719efb642d4e7a8c77f8eb9bd37e0039",
@@ -3786,7 +3786,7 @@
             "odds": 1.72,
             "fair_probability": 0.5369649805447472,
             "price_source": "derived",
-            "result": "pending"
+            "result": "lost"
           }
         ],
         "combined_odds": 3.02,
