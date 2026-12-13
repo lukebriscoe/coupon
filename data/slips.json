@@ -3828,5 +3828,233 @@
         "joint_probability": 0.6095390041145352
       }
     ]
+  },
+  {
+    "date": "2026-12-19",
+    "generated_at": "2026-12-13T00:23:23+00:00",
+    "stake": 10.0,
+    "fixture_count": 25,
+    "bets": [
+      {
+        "kind": "banker",
+        "title": "Banker of the Day",
+        "stake": 10.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "02ace7616ffddd2ba9e6334067f28600",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Southampton",
+            "away_team": "Blackburn Rovers",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Southampton",
+            "odds": 1.53,
+            "fair_probability": 0.6150405367626502,
+            "price_source": "skybet",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 1.53,
+        "joint_probability": 0.6150405367626502
+      },
+      {
+        "kind": "underdog_acca",
+        "title": "Opponents 4/1+ Acca",
+        "stake": 1.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": "All 6 legs landing is a 8.62% shot \u2014 this is a lottery ticket, not a strategy. The same 6 selections as an \u201cany 4 from 6\u201d system bet (15 lines) pays out 68.2% of the time, which keeps the idea intact at a realistic hit rate.",
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "f5e520d67f4c776f3b24ba967e835d4c",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Bournemouth",
+            "away_team": "Coventry City",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Bournemouth",
+            "odds": 1.44,
+            "fair_probability": 0.6487025948103793,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "071f9e0e91b0a046d4ea64ceb0634310",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Manchester City",
+            "away_team": "Hull City",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Manchester City",
+            "odds": 1.22,
+            "fair_probability": 0.7909306617453205,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "605eac3313b1367fa84ee7bddc2e4fce",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Swansea City",
+            "away_team": "Preston North End",
+            "kickoff": "2026-12-19T12:30:00+00:00",
+            "market": "h2h",
+            "label": "Swansea City",
+            "odds": 1.53,
+            "fair_probability": 0.6179775280898876,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "db105e76eb13ff904ca46ec5c40a3edf",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Middlesbrough",
+            "away_team": "Portsmouth",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Middlesbrough",
+            "odds": 1.44,
+            "fair_probability": 0.6627466613514053,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "02ace7616ffddd2ba9e6334067f28600",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Southampton",
+            "away_team": "Blackburn Rovers",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Southampton",
+            "odds": 1.53,
+            "fair_probability": 0.6150405367626502,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "9fdbfdbfc4a79ce2b9adf5bcd893a9fb",
+            "league_key": "soccer_england_league2",
+            "league_short": "L2",
+            "home_team": "York City",
+            "away_team": "Crawley Town",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "h2h",
+            "label": "York City",
+            "odds": 1.33,
+            "fair_probability": 0.6672226855713094,
+            "price_source": "skybet",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 7.88,
+        "joint_probability": 0.08623405791181585
+      },
+      {
+        "kind": "double",
+        "title": "Banker Double",
+        "stake": 5.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "071f9e0e91b0a046d4ea64ceb0634310",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Manchester City",
+            "away_team": "Hull City",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Manchester City or Draw",
+            "odds": 1.05,
+            "fair_probability": 0.9195887160558925,
+            "price_source": "derived",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "db105e76eb13ff904ca46ec5c40a3edf",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Middlesbrough",
+            "away_team": "Portsmouth",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Middlesbrough",
+            "odds": 1.44,
+            "fair_probability": 0.6627466613514053,
+            "price_source": "skybet",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 1.51,
+        "joint_probability": 0.6094543513824682
+      },
+      {
+        "kind": "treble",
+        "title": "Treble",
+        "stake": 4.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "071f9e0e91b0a046d4ea64ceb0634310",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Manchester City",
+            "away_team": "Hull City",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Manchester City",
+            "odds": 1.22,
+            "fair_probability": 0.7909306617453205,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "66284619d2539becc21eabc92bcfdc67",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Leeds United",
+            "away_team": "Fulham",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Leeds United",
+            "odds": 1.8,
+            "fair_probability": 0.5185185185185186,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "db105e76eb13ff904ca46ec5c40a3edf",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Middlesbrough",
+            "away_team": "Portsmouth",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Middlesbrough",
+            "odds": 1.44,
+            "fair_probability": 0.6627466613514053,
+            "price_source": "skybet",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 3.16,
+        "joint_probability": 0.2718004880018653
+      }
+    ]
   }
 ]
