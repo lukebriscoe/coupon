@@ -3831,17 +3831,44 @@
   },
   {
     "date": "2026-12-19",
-    "generated_at": "2026-12-16T02:51:42+00:00",
+    "generated_at": "2026-12-16T17:50:47+00:00",
     "stake": 10.0,
     "fixture_count": 27,
     "bets": [
+      {
+        "kind": "banker",
+        "title": "Banker of the Day",
+        "stake": 10.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "c60cfd665bba02cf3a421ba5a1421cee",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Leyton Orient",
+            "away_team": "Notts County",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Notts County or Draw",
+            "odds": 1.5,
+            "fair_probability": 0.61340206185567,
+            "price_source": "derived",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 1.5,
+        "joint_probability": 0.61340206185567
+      },
       {
         "kind": "underdog_acca",
         "title": "Opponents 4/1+ Acca",
         "stake": 1.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "All 6 legs landing is a 8.47% shot \u2014 this is a lottery ticket, not a strategy. The same 6 selections as an \u201cany 4 from 6\u201d system bet (15 lines) pays out 67.8% of the time, which keeps the idea intact at a realistic hit rate.",
+        "note": "All 7 legs landing is a 4.69% shot \u2014 this is a lottery ticket, not a strategy. The same 7 selections as an \u201cany 4 from 7\u201d system bet (35 lines) pays out 80.0% of the time, which keeps the idea intact at a realistic hit rate.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -3853,8 +3880,8 @@
             "kickoff": "2026-12-19T15:00:00+00:00",
             "market": "h2h",
             "label": "Bournemouth",
-            "odds": 1.4,
-            "fair_probability": 0.6818181818181818,
+            "odds": 1.36,
+            "fair_probability": 0.6827492034592626,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3867,8 +3894,8 @@
             "kickoff": "2026-12-19T15:00:00+00:00",
             "market": "h2h",
             "label": "Manchester City",
-            "odds": 1.25,
-            "fair_probability": 0.7657295850066934,
+            "odds": 1.22,
+            "fair_probability": 0.7598129691152947,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3881,8 +3908,8 @@
             "kickoff": "2026-12-19T12:30:00+00:00",
             "market": "h2h",
             "label": "Swansea City",
-            "odds": 1.5,
-            "fair_probability": 0.6226415094339622,
+            "odds": 1.53,
+            "fair_probability": 0.6088400411164703,
             "price_source": "skybet",
             "result": "pending"
           },
@@ -3915,6 +3942,20 @@
             "result": "pending"
           },
           {
+            "fixture_id": "1bf9dbe4e180ab785b3cde64bf93ee53",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Bromley FC",
+            "away_team": "Bradford City",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Bradford City",
+            "odds": 1.62,
+            "fair_probability": 0.5713254751022372,
+            "price_source": "skybet",
+            "result": "pending"
+          },
+          {
             "fixture_id": "9fdbfdbfc4a79ce2b9adf5bcd893a9fb",
             "league_key": "soccer_england_league2",
             "league_short": "L2",
@@ -3923,14 +3964,14 @@
             "kickoff": "2026-12-19T15:00:00+00:00",
             "market": "h2h",
             "label": "York City",
-            "odds": 1.4,
-            "fair_probability": 0.668724279835391,
+            "odds": 1.36,
+            "fair_probability": 0.6662521097983477,
             "price_source": "skybet",
             "result": "pending"
           }
         ],
-        "combined_odds": 8.08,
-        "joint_probability": 0.08474978393677497
+        "combined_odds": 12.29,
+        "joint_probability": 0.046870839278879195
       },
       {
         "kind": "double",
@@ -3942,16 +3983,57 @@
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "071f9e0e91b0a046d4ea64ceb0634310",
-            "league_key": "soccer_epl",
-            "league_short": "PL",
-            "home_team": "Manchester City",
-            "away_team": "Hull City",
+            "fixture_id": "1bf9dbe4e180ab785b3cde64bf93ee53",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Bromley FC",
+            "away_team": "Bradford City",
             "kickoff": "2026-12-19T15:00:00+00:00",
             "market": "double_chance",
-            "label": "Manchester City or Draw",
-            "odds": 1.05,
-            "fair_probability": 0.9129852744310576,
+            "label": "Bradford City or Draw",
+            "odds": 1.14,
+            "fair_probability": 0.8148905460668752,
+            "price_source": "derived",
+            "result": "pending"
+          },
+          {
+            "fixture_id": "ebc41bd1b9bad71c2a6bae1d6acea5f7",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Norwich City",
+            "away_team": "Wolverhampton Wanderers",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Wolverhampton Wanderers or Draw",
+            "odds": 1.32,
+            "fair_probability": 0.7018152151743831,
+            "price_source": "derived",
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 1.5,
+        "joint_probability": 0.5719025839314945
+      },
+      {
+        "kind": "treble",
+        "title": "Treble",
+        "stake": 4.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "44106665948f3a384bbf2a244d2eef7a",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Wrexham AFC",
+            "away_team": "Queens Park Rangers",
+            "kickoff": "2026-12-19T15:00:00+00:00",
+            "market": "double_chance",
+            "label": "Queens Park Rangers or Draw",
+            "odds": 1.55,
+            "fair_probability": 0.5976529756915339,
             "price_source": "derived",
             "result": "pending"
           },
@@ -3968,47 +4050,6 @@
             "fair_probability": 0.6460840238164633,
             "price_source": "derived",
             "result": "pending"
-          }
-        ],
-        "combined_odds": 1.51,
-        "joint_probability": 0.5898651997895957
-      },
-      {
-        "kind": "treble",
-        "title": "Treble",
-        "stake": 4.0,
-        "status": "pending",
-        "returns": 0.0,
-        "note": null,
-        "unavailable_reason": null,
-        "legs": [
-          {
-            "fixture_id": "071f9e0e91b0a046d4ea64ceb0634310",
-            "league_key": "soccer_epl",
-            "league_short": "PL",
-            "home_team": "Manchester City",
-            "away_team": "Hull City",
-            "kickoff": "2026-12-19T15:00:00+00:00",
-            "market": "h2h",
-            "label": "Manchester City",
-            "odds": 1.25,
-            "fair_probability": 0.7657295850066934,
-            "price_source": "skybet",
-            "result": "pending"
-          },
-          {
-            "fixture_id": "66284619d2539becc21eabc92bcfdc67",
-            "league_key": "soccer_epl",
-            "league_short": "PL",
-            "home_team": "Leeds United",
-            "away_team": "Fulham",
-            "kickoff": "2026-12-19T15:00:00+00:00",
-            "market": "h2h",
-            "label": "Leeds United",
-            "odds": 1.75,
-            "fair_probability": 0.5308310991957105,
-            "price_source": "skybet",
-            "result": "pending"
           },
           {
             "fixture_id": "f5e520d67f4c776f3b24ba967e835d4c",
@@ -4019,14 +4060,14 @@
             "kickoff": "2026-12-19T15:00:00+00:00",
             "market": "h2h",
             "label": "Bournemouth",
-            "odds": 1.4,
-            "fair_probability": 0.6818181818181818,
+            "odds": 1.36,
+            "fair_probability": 0.6827492034592626,
             "price_source": "skybet",
             "result": "pending"
           }
         ],
-        "combined_odds": 3.06,
-        "joint_probability": 0.27714073451984883
+        "combined_odds": 3.04,
+        "joint_probability": 0.2636327078156594
       }
     ]
   }
