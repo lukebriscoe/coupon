@@ -1,23 +1,22 @@
 # Coupon
 
 Coupon reads the Sky Bet prices for the UK weekend football card and recommends
-five bets — four on Saturday, one on Sunday.
+three bets for each of Saturday and Sunday.
 
 | Bet | Stake | What it is |
 |---|---|---|
-| **Banker of the Day** | £10 | The single selection with the best profit at genuinely high confidence |
-| **Opponents 4/1+ Acca** | £1 | Every team whose opponent is priced at 4/1 or longer, in one accumulator. The only bet that looks beyond 15:00 |
-| **Banker Double** | £5 | The two-leg combination most likely to land, at a price worth placing |
-| **Treble** | £4 | The three safest legs that still clear an odds floor |
-| **Sunday Banker** | £10 | The same rule again on Sunday, where every kick-off is in scope |
+| **Evens Banker** | £10 | The most likely match result priced at evens (2.00) or longer |
+| **Value Bet** | £5 | The price that most beats the sharp market (Pinnacle and Betfair Exchange), on Sky Bet or the exchange |
+| **Opponents 4/1+ Acca** | £5 | Every team whose opponent is priced at 4/1 or longer, in one accumulator |
 
-**£30 across the weekend** — £20 on Saturday, £10 on Sunday. Stake follows
-confidence: most of it on the bankers, a pound on the 4/1+ acca as a lottery ticket.
-All five are set per-bet in `config.yaml`, and a test asserts Saturday's four still
-add up to £20.
+**£20 a day, £40 a weekend.** Both days run the same rules over every kick-off
+on the day. All stakes and thresholds are in `config.yaml`.
 
-Saturday's bets come from the 15:00 kick-offs (bar the acca). Sunday has no 3pm
-blackout — the games run from lunchtime to the evening — so every kick-off counts.
+The value bet is the only one that can show positive expected value. The
+other two are priced by Sky Bet alone, so its margin makes them losers on
+average. When nothing beats the sharp line, the closest price is still backed
+and labelled "least bad", so the ledger records every weekend rather than only
+the good ones.
 
 Nothing here places a bet. It's all just for fun, and every bet shows its
 true probability and expected value next to the potential return.
@@ -50,20 +49,20 @@ de-vig method.
 
 ## How it works
 
-1. **Fetch** — one request per league (`soccer_epl`, `soccer_efl_champ`,
-   `soccer_england_league1`, `soccer_england_league2`), filtered to kick-offs at
-   exactly 15:00 Europe/London. The timezone is real, not a fixed offset, so the
-   filter survives the October switch to GMT.
-2. **De-vig** — Sky Bet's three prices imply more than 100%; that excess is their
+1. **Fetch**: one request per league (`soccer_epl`, `soccer_efl_champ`,
+   `soccer_england_league1`, `soccer_england_league2`) for Sky Bet, Pinnacle and
+   the Betfair Exchange. The API bills per ten bookmakers, so the two sharp books
+   cost nothing extra. One request returns the whole weekend.
+2. **De-vig**: Sky Bet's three prices imply more than 100%; that excess is their
    margin. It's removed so probabilities are comparable across fixtures that are
    juiced by different amounts. Proportional by default, Shin available in config.
-3. **Select** — the four bets are built from the de-vigged pool, one leg per fixture.
+3. **Select**: the banker and acca use Sky Bet's de-vigged prices. The value bet
+   de-vigs Pinnacle and Betfair separately and averages them into a fair price,
+   then compares that with Sky Bet and with the Betfair back price after 5%
+   commission. A thin exchange book (over 104%) is ignored, as is anything
+   longer than 8.0, where an edge is too noisy to separate from luck.
 
-The card shows every Saturday kick-off, but the banker, double and treble are built
-from the 15:00 games only. The 4/1+ acca is the exception: it can use any kick-off,
-because broadcasters lift the mismatches out into the 12:30 and 17:30 slots, leaving
-3pm as systematically the flattest games on the card. One request per league already
-returns the whole day, so the wider view costs nothing extra.
+The card shows every Saturday kick-off with the 15:00 games marked.
 
 ## Published site
 
@@ -114,7 +113,7 @@ config.yaml          every threshold
 football/
   odds_client.py     The Odds API — caching, credit tracking, kick-off filters
   devig.py           margin removal, Double Chance derivation
-  selector.py        the four bet builders
+  selector.py        the banker, acca and value bet builders
   models.py          Fixture, Selection, Bet, Slip
   store.py           slip logging and P&L
   settle.py          results and settlement
@@ -128,7 +127,9 @@ football/
 Slips generated from live odds are logged to `data/slips.json`. After the results
 are in, hit **Settle logged bets** — `/scores` is fetched (2 credits per league),
 each leg resolved, and P&L updated. `/performance` breaks the record down by bet
-type, which is the only way to find out whether any of the four actually pays.
+type, which is the only way to find out whether any of them actually pays.
+Slips from before December 2026 hold the retired bets (the 1.50 banker, double
+and treble), which keep their own rows.
 
 Demo runs are not logged; there'd be nothing real to measure.
 
@@ -138,6 +139,8 @@ Demo runs are not logged; there'd be nothing real to measure.
 ./venv/bin/python -m pytest tests/ -q
 ```
 
-153 tests. The ones that matter most: de-vigged probabilities always sum to 1;
-the double is verified optimal by brute force; the 15:00 filter is pinned on both
-sides of the BST/GMT boundary; and one losing leg always sinks an accumulator.
+The ones that matter most: de-vigged probabilities always sum to 1; the banker
+is checked against brute force and never pays under evens; the value bet uses
+the price after commission and is labelled least bad when its edge is negative;
+the 15:00 filter is pinned on both sides of the BST/GMT boundary; and one losing
+leg always sinks an accumulator.

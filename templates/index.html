@@ -17,12 +17,11 @@
   {% endfor %}
 
   <h2 class="rule">
-    The Bets
+    Saturday
     <span>
       {{ target|longdate }}
-      {%- if slip.fixtures %} · {{ slip.day_fixture_count }} fixtures,
-      {{ slip.fixture_count }} at 15:00{% endif %} ·
-      stakes as shown
+      {%- if slip.fixtures %} · {{ slip.day_fixture_count }} fixtures{% endif %} ·
+      {{ slip.stake|money }} staked
     </span>
   </h2>
 
@@ -34,8 +33,8 @@
     </div>
   {% else %}
     <div class="empty">
-      <p>No 15:00 fixtures found for {{ target|longdate }}.</p>
-      <p>Either there is no 3pm card that day, or the odds feed has nothing priced yet.
+      <p>No fixtures found for {{ target|longdate }}.</p>
+      <p>Either there are no games that day, or the odds feed has nothing priced yet.
          Bookmakers usually price the weekend by Thursday.</p>
     </div>
   {% endif %}
@@ -46,7 +45,7 @@
       <span>
         {{ sunday_target|longdate }}
         {%- if sunday_slip.fixtures %} · {{ sunday_slip.fixtures|length }} fixtures{% endif %} ·
-        every kick-off in scope
+        {{ sunday_slip.stake|money }} staked
       </span>
     </h2>
 
@@ -68,8 +67,8 @@
     </h2>
 
     <p class="card-note">
-      Every kick-off on the day. The banker, double and treble are built from the
-      <strong>15:00</strong> games only; the 4/1+ acca can use any of them.
+      Every kick-off on the day, with the <strong>15:00</strong> games marked.
+      All three bets can use any of them.
     </p>
 
     {% for league_name, fixtures in by_league.items() %}

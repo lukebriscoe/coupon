@@ -67,7 +67,11 @@ def next_sunday(from_date: date | None = None) -> date:
 
 
 def build_card(target: date, use_cache: bool = True):
-    """Fetch the 15:00 card and turn it into a slip of recommendations.
+    """Fetch one day's card and turn it into that day's three bets.
+
+    Saturday and Sunday are built identically, from every kick-off on the day.
+    One request per league returns the whole weekend, so the second day comes
+    out of the cache.
 
     Once the matches kick off the odds feed switches to in-play prices, which
     are excluded upstream. At that point the live card is empty, so the slip
@@ -77,17 +81,11 @@ def build_card(target: date, use_cache: bool = True):
     client = get_client()
     config = client.config
 
-    # One request per league already returns the whole day, so the wider card
-    # costs nothing extra. The 15:00 window is filtered out of it locally.
-    all_fixtures, warnings = client.fetch_day(target, use_cache=use_cache)
-    for fixture in all_fixtures:
+    fixtures, warnings = client.fetch_day(target, use_cache=use_cache)
+    for fixture in fixtures:
         devig.apply(fixture, config["devig"]["method"])
 
-    fixtures = [f for f in all_fixtures if client.is_kickoff_time(f.kickoff)]
-
-    slip = selector.build_slip(fixtures, config, slip_date=target.isoformat(),
-                               all_fixtures=all_fixtures)
-    slip.all_fixtures = all_fixtures
+    slip = selector.build_slip(fixtures, config, slip_date=target.isoformat())
 
     _reconcile_with_ledger(slip, target, warnings, bool(fixtures))
     return slip, warnings
@@ -130,25 +128,6 @@ def _reconcile_with_ledger(slip, target: date, warnings: list[str],
         store.record_slip(slip, lock_after_hour=lock_hour)
 
 
-def build_sunday(target: date, use_cache: bool = True):
-    """Sunday's banker. Same fetch as Saturday — one request covers both days.
-
-    Falls back to the logged slip once the games are under way, exactly as the
-    Saturday card does.
-    """
-    client = get_client()
-    config = client.config
-
-    fixtures, warnings = client.fetch_day(target, use_cache=use_cache)
-    for fixture in fixtures:
-        devig.apply(fixture, config["devig"]["method"])
-
-    slip = selector.build_sunday_slip(fixtures, config, target.isoformat())
-
-    _reconcile_with_ledger(slip, target, warnings, bool(fixtures))
-    return slip, warnings
-
-
 # ── Routes ────────────────────────────────────────────────────────
 
 @app.route("/")
@@ -176,7 +155,7 @@ def index():
     # Derived from today, not from the Saturday on show. On a Sunday you want
     # today's banker, not the one six days out that pairs with next Saturday.
     sunday_target = next_sunday()
-    sunday_slip, sunday_warnings = build_sunday(sunday_target)
+    sunday_slip, sunday_warnings = build_card(sunday_target)
 
     return render_template(
         "index.html",

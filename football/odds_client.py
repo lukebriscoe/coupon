@@ -57,6 +57,11 @@ class OddsClient:
 
         self.api_key = api_key if api_key is not None else os.getenv("ODDS_API_KEY", "")
         self.bookmaker = odds_cfg["bookmaker"]
+        # Sky Bet first, then the books the value bet compares it against. The
+        # API charges per ten bookmakers, so up to ten cost the same single
+        # credit per league that Sky Bet alone did.
+        self.bookmakers = list(dict.fromkeys(
+            [self.bookmaker, *odds_cfg.get("compare_with", [])]))
         self.region = odds_cfg["region"]
         self.odds_format = odds_cfg["odds_format"]
         self.cache_ttl = timedelta(hours=odds_cfg["cache_ttl_hours"])
@@ -211,11 +216,9 @@ class OddsClient:
             return False
         return target is None or local.date() == target
 
-    def _extract_prices(self, event: dict, market_key: str) -> tuple[dict[str, float], str]:
-        """Get Sky Bet's prices for one market, or the market median if absent.
-
-        A substituted price is flagged so it's never shown as a Sky Bet quote.
-        """
+    @staticmethod
+    def _prices_by_bookmaker(event: dict, market_key: str) -> dict[str, dict[str, float]]:
+        """Every bookmaker's prices for one market, keyed by bookmaker."""
         by_bookmaker: dict[str, dict[str, float]] = {}
         for bookmaker in event.get("bookmakers", []):
             for market in bookmaker.get("markets", []):
@@ -228,7 +231,14 @@ class OddsClient:
                 }
                 if prices:
                     by_bookmaker[bookmaker["key"]] = prices
+        return by_bookmaker
 
+    def _extract_prices(self, event: dict, market_key: str) -> tuple[dict[str, float], str]:
+        """Get Sky Bet's prices for one market, or the market median if absent.
+
+        A substituted price is flagged so it's never shown as a Sky Bet quote.
+        """
+        by_bookmaker = self._prices_by_bookmaker(event, market_key)
         if self.bookmaker in by_bookmaker:
             return by_bookmaker[self.bookmaker], SOURCE_SKYBET
         if not by_bookmaker:
@@ -260,6 +270,7 @@ class OddsClient:
             h2h_prices=h2h,
             double_chance_prices=dc,
             price_source=source,
+            bookmaker_prices=self._prices_by_bookmaker(event, "h2h"),
         )
 
     def fetch_league(self, league: dict, target: date, use_cache: bool = True,
@@ -277,7 +288,7 @@ class OddsClient:
         """
         params = {
             "regions": self.region,
-            "bookmakers": self.bookmaker,
+            "bookmakers": ",".join(self.bookmakers),
             "oddsFormat": self.odds_format,
             "dateFormat": "iso",
         }
@@ -350,7 +361,7 @@ class OddsClient:
 
     def fetch_card(self, target: date, use_cache: bool = True,
                    now: datetime | None = None) -> tuple[list[Fixture], list[str]]:
-        """Just the 15:00 kick-offs — the card the main bets are built from."""
+        """Just the 15:00 kick-offs."""
         fixtures, warnings = self.fetch_day(target, use_cache, now)
         return [f for f in fixtures if self.is_kickoff_time(f.kickoff)], warnings
 

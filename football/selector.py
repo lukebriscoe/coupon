@@ -1,4 +1,4 @@
-"""The bet builders.
+"""The bet builders: an evens banker, the 4/1+ acca and a value bet.
 
 Everything here works on de-vigged probabilities, so selections are comparable
 across fixtures regardless of how heavily each match is juiced.
@@ -11,12 +11,16 @@ Two rules apply to every accumulator:
 """
 from __future__ import annotations
 
-import math
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from math import comb
 
+from football import devig
 from football.models import (
     MARKET_DOUBLE_CHANCE,
+    MARKET_H2H,
+    SOURCE_EXCHANGE,
+    SOURCE_SKYBET,
     Bet,
     BetLeg,
     Fixture,
@@ -73,150 +77,54 @@ def candidate_selections(fixtures: list[Fixture], config: dict) -> list[Selectio
     ]
 
 
-def _greedy_by_probability(pool: list[Selection], count: int) -> list[Selection]:
-    """Highest-probability selections, at most one per fixture."""
-    picks: list[Selection] = []
-    used: set[str] = set()
-    for selection in sorted(pool, key=lambda s: s.fair_probability, reverse=True):
-        if selection.fixture_id in used:
-            continue
-        picks.append(selection)
-        used.add(selection.fixture_id)
-        if len(picks) == count:
-            break
-    return picks
-
-
-def _combined_odds(selections: list[Selection]) -> float:
-    odds = 1.0
-    for selection in selections:
-        odds *= selection.odds
-    return odds
-
-
-def _swap_candidates(picks: list[Selection], pool: list[Selection]):
-    """Every legal single-leg substitution, as (index, replacement) pairs.
-
-    A replacement must lengthen the price, and must not duplicate a fixture
-    already used by one of the other legs.
-    """
-    used = {s.fixture_id for s in picks}
-    for index, leg in enumerate(picks):
-        blocked = used - {leg.fixture_id}
-        for candidate in pool:
-            if candidate.odds <= leg.odds or candidate.fair_probability <= 0.0:
-                continue
-            if candidate.fixture_id in blocked:
-                continue
-            yield index, leg, candidate
-
-
-def _lift_to_odds_floor(picks: list[Selection], pool: list[Selection],
-                        min_odds: float, max_swaps: int = 60) -> list[Selection]:
-    """Trade probability for price until the combination clears the floor.
-
-    The safest legs are all Double Chance shots priced around 1.20, so the
-    top-N by probability is a near-certainty that pays almost nothing. Legs are
-    swapped up in price one at a time, always taking the best exchange rate
-    available — the most price gained per unit of probability given up, measured
-    in logs so the trade-off compares fairly across very different prices.
-
-    Once a single swap can finish the job, the one leaving the highest joint
-    probability wins, which stops the accumulator overshooting its target.
-    """
-    picks = list(picks)
-
-    for _ in range(max_swaps):
-        current = _combined_odds(picks)
-        if current >= min_odds:
-            break
-
-        finishers: list[tuple[float, int, Selection]] = []
-        best_rate = 0.0
-        best_trade: tuple[int, Selection] | None = None
-
-        for index, leg, candidate in _swap_candidates(picks, pool):
-            if current / leg.odds * candidate.odds >= min_odds:
-                # This swap clears the floor on its own — rank by what's left.
-                resulting = (candidate.fair_probability / leg.fair_probability)
-                finishers.append((resulting, index, candidate))
-                continue
-
-            odds_gain = math.log(candidate.odds / leg.odds)
-            probability_cost = math.log(leg.fair_probability / candidate.fair_probability)
-            # A longer price at no cost in probability is a free upgrade.
-            rate = math.inf if probability_cost <= 0 else odds_gain / probability_cost
-            if rate > best_rate:
-                best_rate, best_trade = rate, (index, candidate)
-
-        if finishers:
-            _, index, candidate = max(finishers, key=lambda f: f[0])
-            picks[index] = candidate
-            break
-
-        if best_trade is None:
-            break  # nothing left to trade — the card can't reach the target
-        index, candidate = best_trade
-        picks[index] = candidate
-
-    return picks
-
-
 def _legs(selections: list[Selection]) -> list[BetLeg]:
     return [BetLeg(selection=s) for s in selections]
 
 
-# ── The six bets ──────────────────────────────────────────────────
+# ── Evens banker ──────────────────────────────────────────────────
 
-def build_banker(pool: list[Selection], config: dict, stake: float,
-                 section: str = "banker", kind: str = "banker",
-                 title: str = "Banker of the Day") -> Bet:
-    """The single selection with the best profit at genuinely high confidence.
+def build_banker(pool: list[Selection], config: dict, stake: float) -> Bet:
+    """The most likely selection on the day priced at evens or longer.
 
-    Two floors have to be cleared: the selection must be likely enough to
-    deserve the name, and it must pay enough to be worth a tenner. If nothing
-    clears both, the bet is declined rather than the bar being lowered.
-
-    `section` picks which config block supplies the floors, so the Sunday
-    banker can be tuned independently of the Saturday one.
+    The old banker chased odds-on shots at 1.50 and returned about a fiver on
+    a tenner. This one insists on doubling the stake, then takes whatever is
+    most likely to land at that price.
     """
-    cfg = config[section]
-    min_probability = cfg["min_probability"]
+    cfg = config["banker"]
     min_odds = cfg["min_odds"]
+    min_probability = cfg.get("min_probability", 0.0)
+    markets = set(cfg.get("markets", config["eligible_markets"]))
+    title = ("Evens Banker" if min_odds == 2.0
+             else f"{_fractional_threshold(min_odds)}+ Banker")
 
-    qualifying = [
-        s for s in pool
-        if s.fair_probability >= min_probability and s.odds >= min_odds
-    ]
+    in_market = [s for s in pool if s.market in markets]
+    priced = [s for s in in_market if s.odds >= min_odds]
+    best = max(priced, key=lambda s: s.fair_probability, default=None)
 
-    if not qualifying:
-        best = max(pool, key=lambda s: s.fair_probability, default=None)
-        if best is None:
+    if best is None or best.fair_probability < min_probability:
+        if not in_market:
             reason = "No fixtures with prices."
-        elif best.fair_probability < min_probability:
-            reason = (
-                f"Nothing on today's card reaches {min_probability:.0%} confidence. "
-                f"The strongest selection is {best.label} at "
-                f"{best.fair_probability:.1%} — that is close to a coin flip, "
-                "not a banker."
-            )
+        elif best is None:
+            reason = (f"Nothing on the card is priced at "
+                      f"{_fractional_threshold(min_odds)} or longer.")
         else:
             reason = (
-                f"The safe selections are all priced under {min_odds:.2f}, so a "
-                f"£{stake:.0f} stake wouldn't return a worthwhile profit."
+                f"The likeliest selection at {_fractional_threshold(min_odds)} or "
+                f"longer is {best.label} at {best.fair_probability:.0%} — too long "
+                "a shot to call a banker."
             )
-        return Bet(kind=kind, title=title, legs=[],
-                   stake=stake, unavailable_reason=reason)
+        return Bet(kind="evens_banker", title=title, legs=[], stake=stake,
+                   unavailable_reason=reason)
 
-    # Expected profit, not raw probability — a 95% shot at 1.05 is a bad banker.
-    best = max(qualifying, key=lambda s: s.fair_probability * (s.odds - 1.0) * stake)
-    return Bet(kind=kind, title=title, legs=_legs([best]), stake=stake)
+    return Bet(kind="evens_banker", title=title, legs=_legs([best]), stake=stake)
 
+
+# ── 4/1+ acca ─────────────────────────────────────────────────────
 
 def build_underdog_acca(fixtures: list[Fixture], config: dict, stake: float) -> Bet:
     """Back every team whose opponent is priced at 4/1 or longer.
 
-    Implemented literally as specified. On a full 3pm card this can qualify a
+    Implemented literally as specified. On a full card this can qualify a
     dozen teams, and a twelve-leg accumulator of 60% shots lands roughly twice
     in a thousand attempts — so when the leg count gets silly, a system-bet
     alternative is attached rather than the selections being quietly trimmed.
@@ -256,9 +164,9 @@ def build_underdog_acca(fixtures: list[Fixture], config: dict, stake: float) -> 
         return Bet(
             kind="underdog_acca", title=title, legs=[], stake=stake,
             unavailable_reason=(
-                f"No 15:00 fixture has an underdog priced at "
+                f"No fixture today has an underdog priced at "
                 f"{_fractional_threshold(threshold)} or longer, so this bet has "
-                "nothing to include today."
+                "nothing to include."
             ),
         )
 
@@ -291,83 +199,188 @@ def build_underdog_acca(fixtures: list[Fixture], config: dict, stake: float) -> 
     return bet
 
 
-def build_double(pool: list[Selection], config: dict, stake: float) -> Bet:
-    """The two-leg combination most likely to land, at a price worth placing."""
-    min_odds = config["double"]["min_odds"]
+# ── Value bet ─────────────────────────────────────────────────────
 
-    best_pair: tuple[Selection, Selection] | None = None
-    best_probability = 0.0
+@dataclass
+class ValueCandidate:
+    """One outcome at the best price you can take for it, against fair."""
 
-    ranked = sorted(pool, key=lambda s: s.fair_probability, reverse=True)
-    for i, first in enumerate(ranked):
-        # Once the best possible partner can't beat the leader, stop looking.
-        if first.fair_probability * ranked[0].fair_probability <= best_probability:
-            break
-        for second in ranked[i + 1:]:
-            if first.fixture_id == second.fixture_id:
-                continue
-            joint = first.fair_probability * second.fair_probability
-            if joint <= best_probability:
-                break  # ranked descending — no later partner will do better
-            if first.odds * second.odds < min_odds:
-                continue
-            best_pair, best_probability = (first, second), joint
+    fixture: Fixture
+    outcome: str
+    bookmaker: str
+    quoted_odds: float      # as shown by the bookmaker or exchange
+    odds: float             # after exchange commission — what you really get
+    fair_probability: float
+    sharp_books: list[str]
 
-    if best_pair is None:
+    @property
+    def edge(self) -> float:
+        """Expected return per pound staked, above break-even. 0.05 is 5%."""
+        return self.fair_probability * self.odds - 1.0
+
+    @property
+    def fair_odds(self) -> float:
+        return 1.0 / self.fair_probability
+
+
+def _three_way(fixture: Fixture, prices: dict[str, float] | None) -> bool:
+    keys = (fixture.home_team, fixture.away_team, fixture.draw_key)
+    return bool(prices) and all(prices.get(k, 0) > 1.0 for k in keys)
+
+
+def _liquid(book: str, prices: dict[str, float], cfg: dict) -> bool:
+    """Exchange books only count when the spread is tight enough to trust."""
+    if book not in cfg.get("exchanges", []):
+        return True
+    return devig.overround(prices) <= cfg["max_exchange_overround"]
+
+
+def sharp_fair_probabilities(fixture: Fixture, cfg: dict,
+                             method: str = "proportional"
+                             ) -> tuple[dict[str, float], list[str]]:
+    """The fair chance of each result, averaged across the sharp books.
+
+    Each book is de-vigged on its own first, so a wider margin on one can't
+    drag the average. Returns ({}, []) when no sharp book priced the match.
+    """
+    fair: list[dict[str, float]] = []
+    used: list[str] = []
+    for book in cfg["sharp_books"]:
+        prices = fixture.bookmaker_prices.get(book)
+        if not _three_way(fixture, prices) or not _liquid(book, prices, cfg):
+            continue
+        fair.append(devig.fair_probabilities(prices, method))
+        used.append(book)
+
+    if not fair:
+        return {}, []
+    outcomes = fair[0].keys()
+    return {k: sum(f[k] for f in fair) / len(fair) for k in outcomes}, used
+
+
+def value_candidates(fixtures: list[Fixture], cfg: dict,
+                     method: str = "proportional") -> list[ValueCandidate]:
+    """Every result at its best takeable price, with its edge against fair."""
+    commission = cfg.get("exchange_commission", 0.0)
+    exchanges = set(cfg.get("exchanges", []))
+    candidates: list[ValueCandidate] = []
+
+    for fixture in fixtures:
+        fair, books = sharp_fair_probabilities(fixture, cfg, method)
+        if not fair:
+            continue
+
+        for outcome, probability in fair.items():
+            best: ValueCandidate | None = None
+            for book in cfg["place_with"]:
+                prices = fixture.bookmaker_prices.get(book)
+                quoted = (prices or {}).get(outcome)
+                if not quoted or quoted > cfg["max_odds"]:
+                    continue
+                if not _liquid(book, prices, cfg):
+                    continue
+                net = (1.0 + (quoted - 1.0) * (1.0 - commission)
+                       if book in exchanges else quoted)
+                if best is None or net > best.odds:
+                    best = ValueCandidate(fixture, outcome, book, quoted,
+                                          round(net, 2), probability, books)
+            if best is not None:
+                candidates.append(best)
+
+    return sorted(candidates, key=lambda c: c.edge, reverse=True)
+
+
+def _book_names(books: list[str]) -> str:
+    from football.models import BOOKMAKER_NAMES
+    return " and ".join(BOOKMAKER_NAMES.get(b, b) for b in books)
+
+
+def _where(c: ValueCandidate) -> str:
+    from football.models import BOOKMAKER_NAMES
+    where = f"{c.quoted_odds:.2f} on {BOOKMAKER_NAMES.get(c.bookmaker, c.bookmaker)}"
+    if c.odds != c.quoted_odds:
+        where += f" ({c.odds:.2f} after commission)"
+    return where
+
+
+def build_value(fixtures: list[Fixture], config: dict, stake: float) -> Bet:
+    """The price on the day that most beats the sharp market.
+
+    Bookmakers like Sky Bet price for a recreational crowd and move slowly;
+    Pinnacle and the Betfair Exchange move on informed money. Where Sky Bet (or
+    the exchange itself, after commission) offers longer than the sharp line,
+    the bet is positive expected value. It still loses most of the time —
+    the edge only shows across many weekends, which is what the ledger is for.
+
+    A bet is always made when there is a sharp line to compare with. When no
+    price beats it, the closest one is backed and labelled "least bad", so the
+    record isn't flattered by only counting the good days.
+    """
+    cfg = config["value"]
+    min_edge = cfg["min_edge"]
+    method = config.get("devig", {}).get("method", "proportional")
+    title = "Value Bet"
+
+    candidates = value_candidates(fixtures, cfg, method)
+    if not candidates:
         return Bet(
-            kind="double", title="Banker Double", legs=[], stake=stake,
+            kind="value", title=title, legs=[], stake=stake,
             unavailable_reason=(
-                f"No two selections from different fixtures combine to "
-                f"{min_odds:.2f} or better. Today's card is too short-priced "
-                "for a double to be worth placing."
+                f"Neither {_book_names(cfg['sharp_books'])} has a usable price "
+                "on today's games, so there is no fair line to measure "
+                "against."
             ),
         )
 
-    return Bet(kind="double", title="Banker Double",
-               legs=_legs(list(best_pair)), stake=stake)
+    best = candidates[0]
 
+    fixture = best.fixture
+    selection = Selection(
+        fixture_id=fixture.id,
+        league_key=fixture.league_key,
+        league_short=fixture.league_short,
+        home_team=fixture.home_team,
+        away_team=fixture.away_team,
+        kickoff=fixture.kickoff,
+        market=MARKET_H2H,
+        label=best.outcome,
+        odds=best.odds,
+        fair_probability=best.fair_probability,
+        price_source=(SOURCE_EXCHANGE if best.bookmaker in cfg.get("exchanges", [])
+                      else SOURCE_SKYBET),
+        bookmaker=best.bookmaker,
+        quoted_odds=best.quoted_odds if best.quoted_odds != best.odds else None,
+    )
 
-def build_accumulator(pool: list[Selection], spec: dict, stake: float,
-                      leg_limits: dict | None = None) -> Bet:
-    """A treble, fourfold or fivefold: the safest legs that clear the odds floor."""
-    legs_wanted = spec["legs"]
-    min_odds = spec["min_odds"]
-    title = spec["name"]
-
-    limits = leg_limits or {}
-    min_leg_odds = limits.get("min_odds", 1.0)
-    min_leg_probability = limits.get("min_probability", 0.0)
-    eligible = [
-        s for s in pool
-        if s.odds >= min_leg_odds and s.fair_probability >= min_leg_probability
-    ]
-
-    fixture_count = len({s.fixture_id for s in eligible})
-    if fixture_count < legs_wanted:
-        return Bet(
-            kind=title.lower(), title=title, legs=[], stake=stake,
-            unavailable_reason=(
-                f"Only {fixture_count} fixture{'s' if fixture_count != 1 else ''} "
-                f"on today's 15:00 card offer a leg worth including — at least "
-                f"{min_leg_probability:.0%} likely and priced {min_leg_odds:.2f} "
-                f"or better. A {title.lower()} needs {legs_wanted}, and two legs "
-                "from the same match can't be combined."
-            ),
+    notes = []
+    if selection.quoted_odds is not None:
+        notes.append(
+            f"Back at {best.quoted_odds:.2f} on the Betfair Exchange; "
+            f"{best.odds:.2f} is that price after "
+            f"{cfg.get('exchange_commission', 0):.0%} commission, and the "
+            "figures below use it."
         )
+    fair = (f"Fair price {best.fair_odds:.2f}, from "
+            f"{_book_names(best.sharp_books)} with the margin removed")
+    if best.edge < 0:
+        notes.insert(0, (
+            f"Least bad: nothing beats the sharp line today. {fair}, so this is "
+            f"a {best.edge:+.1%} edge — the smallest loss on the card, shown so "
+            "the ledger builds a fair record of how the value bet performs."))
+    elif best.edge < min_edge:
+        notes.append(f"{fair}: a {best.edge:.1%} edge, under the {min_edge:.0%} "
+                     "that would make it a confident call.")
+    else:
+        notes.append(f"{fair}: a {best.edge:.1%} edge.")
+    others = sum(1 for c in candidates[1:] if c.edge >= min_edge)
+    if others:
+        notes.append(
+            f"{others} other price{'s' if others != 1 else ''} also clear"
+            f"{'s' if others == 1 else ''} {min_edge:.0%} today; this is the "
+            "biggest.")
 
-    pool = eligible
-    picks = _greedy_by_probability(pool, legs_wanted)
-    picks = _lift_to_odds_floor(picks, pool, min_odds)
-
-    bet = Bet(kind=title.lower(), title=title, legs=_legs(picks), stake=stake)
-
-    if bet.combined_odds < min_odds:
-        bet.note = (
-            f"Best available price is {bet.combined_odds:.2f}, short of the "
-            f"{min_odds:.2f} target — today's card doesn't offer enough value "
-            f"for a {title.lower()} at this confidence level."
-        )
-    return bet
+    return Bet(kind="value", title=title, legs=_legs([selection]),
+               stake=stake, note=" ".join(notes))
 
 
 # ── Slip assembly ─────────────────────────────────────────────────
@@ -377,61 +390,26 @@ def _fractional_threshold(decimal_odds: float) -> str:
     return to_fractional(decimal_odds)
 
 
-def build_sunday_slip(fixtures: list[Fixture], config: dict,
-                      slip_date: str) -> Slip:
-    """Sunday's single banker.
-
-    Sunday has no 3pm convention — the fixtures are spread across the
-    afternoon and evening — so every kick-off on the day is in scope.
-    """
-    cfg = config.get("sunday_banker", {})
-    stake = cfg.get("stake", config["stake"])
-    pool = candidate_selections(fixtures, config)
-
-    bet = build_banker(pool, config, stake, section="sunday_banker",
-                       kind="sunday_banker", title="Sunday Banker")
-
-    return Slip(
-        date=slip_date,
-        generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        fixtures=fixtures,
-        bets=[bet],
-        stake=stake,
-        all_fixtures=fixtures,
-    )
-
-
 def build_slip(fixtures: list[Fixture], config: dict,
-               slip_date: str | None = None,
-               all_fixtures: list[Fixture] | None = None) -> Slip:
-    """Every recommendation for one Saturday.
+               slip_date: str | None = None) -> Slip:
+    """The day's three bets. Saturday and Sunday run the same rules.
 
-    `fixtures` is the 15:00 card, which the banker, double and treble are built
-    from. `all_fixtures` is the whole day; the 4/1+ acca uses it when
-    `underdog_acca.all_kickoffs` is set, because the big mismatches are nearly
-    always scheduled into the televised slots rather than the 3pm window.
+    Every kick-off on the day is in scope for all three. The 3pm restriction
+    made the banker pick from the flattest games on the card, because the
+    broadcasters lift the mismatches into the 12:30 and 17:30 slots.
     """
     default_stake = config["stake"]
     pool = candidate_selections(fixtures, config)
 
     def stake_for(section: str) -> float:
-        """Each bet may set its own stake; the 4/1+ acca is staked far lower."""
         return config.get(section, {}).get("stake", default_stake)
 
-    underdog_pool = fixtures
-    if config.get("underdog_acca", {}).get("all_kickoffs") and all_fixtures:
-        underdog_pool = all_fixtures
-
     bets = [
+        # The two singles share a row; the acca takes the full width below.
         build_banker(pool, config, stake_for("banker")),
-        build_underdog_acca(underdog_pool, config, stake_for("underdog_acca")),
-        build_double(pool, config, stake_for("double")),
+        build_value(fixtures, config, stake_for("value")),
+        build_underdog_acca(fixtures, config, stake_for("underdog_acca")),
     ]
-    leg_limits = config.get("accumulator_legs", {})
-    bets.extend(
-        build_accumulator(pool, spec, spec.get("stake", default_stake), leg_limits)
-        for spec in config["accumulators"]
-    )
 
     if slip_date is None:
         slip_date = (
@@ -444,5 +422,6 @@ def build_slip(fixtures: list[Fixture], config: dict,
         generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
         fixtures=fixtures,
         bets=bets,
-        stake=default_stake,
+        stake=sum(b.stake for b in bets),
+        all_fixtures=fixtures,
     )

@@ -33,6 +33,8 @@ def _leg_to_dict(leg: BetLeg) -> dict:
         "odds": s.odds,
         "fair_probability": s.fair_probability,
         "price_source": s.price_source,
+        "bookmaker": s.bookmaker,
+        "quoted_odds": s.quoted_odds,
         "result": leg.result,
     }
 
@@ -51,6 +53,8 @@ def _leg_from_dict(data: dict) -> BetLeg:
             odds=data["odds"],
             fair_probability=data["fair_probability"],
             price_source=data["price_source"],
+            bookmaker=data.get("bookmaker", "skybet"),
+            quoted_odds=data.get("quoted_odds"),
         ),
         result=data.get("result", "pending"),
     )
@@ -219,7 +223,7 @@ def summarise(slips: list[dict]) -> dict:
 
 
 def summarise_by_kind(slips: list[dict]) -> list[dict]:
-    """P&L broken down by bet type — which of the six actually makes money."""
+    """P&L broken down by bet type — which bet type actually makes money."""
     kinds: dict[str, list[dict]] = {}
     for slip in slips:
         for bet in slip.get("bets", []):

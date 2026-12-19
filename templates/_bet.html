@@ -1,11 +1,14 @@
 {# One recommended bet, or an explanation of why it couldn't be built. #}
 {% macro render(bet) %}
-{# The single-leg bankers and the many-legged 4/1+ acca each take a full row. #}
-{% set wide = bet.kind in ('banker', 'sunday_banker', 'underdog_acca') %}
+{# The many-legged 4/1+ acca takes a full row; the two singles share one. #}
+{% set wide = bet.kind in ('underdog_acca',) %}
 <article class="bet {{ 'wide' if wide }} {{ 'void' if not bet.is_available }}">
 
   <header>
-    <h3>{{ bet.title }}</h3>
+    <h3>{{ bet.title }}
+      {%- if bet.kind == 'value' and bet.is_available and bet.expected_value < 0 %}
+        <span class="badge est" title="No price beats the sharp line today">least bad</span>
+      {%- endif %}</h3>
     {% if bet.is_available %}
       <div class="price">
         {{ '%.2f'|format(bet.combined_odds) }}
@@ -34,17 +37,14 @@
           {% endif %}
         </div>
         <div class="odds">
-          {{ '%.2f'|format(s.odds) }}
+          {{ '%.2f'|format(s.quoted_odds or s.odds) }}
           <small>{{ s.fair_probability|pct }}</small>
         </div>
         <div class="meta">
           <span class="badge league">{{ s.league_short }}</span>
-          {# Flag anything outside the 3pm window — only the 4/1+ acca can
-             reach those, and it should be obvious which legs they are. #}
-          {% if not (s.kickoff.hour == 15 and s.kickoff.minute == 0) %}
-            <span class="badge ko">{{ s.kickoff|kickoff }}</span>
-          {% endif %}
+          <span class="badge ko">{{ s.kickoff|kickoff }}</span>
           {{ s.fixture_label }} · {{ s.market_label }}
+          {%- if s.bookmaker != 'skybet' %} · <strong>{{ s.bookmaker_label }}</strong>{% endif %}
         </div>
       </div>
     {% endfor %}

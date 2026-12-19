@@ -20,6 +20,12 @@ leagues:
 # ── Odds source ───────────────────────────────────────────────
 odds:
   bookmaker: skybet          # Sky Bet is the basis for all recommendations
+  # Also fetched, for the value bet. Pinnacle and the Betfair Exchange are the
+  # sharp markets: low margin, and they move on informed money, so their
+  # de-vigged prices are the best available estimate of the true chance.
+  # Pinnacle can't be bet with from the UK — it is a yardstick only. The API
+  # bills per ten bookmakers, so these cost nothing extra.
+  compare_with: [pinnacle, betfair_ex_uk]
   region: uk
   odds_format: decimal
   cache_ttl_hours: 2         # prices move on Saturday morning
@@ -32,7 +38,9 @@ odds:
   markets: [h2h]
   fallback_markets: [h2h]
 
-# ── The 15:00 filter ──────────────────────────────────────────
+# ── The 15:00 window ──────────────────────────────────────────
+# No bet is restricted to 3pm any more. This only marks the 15:00 rows on the
+# card, which is still how the weekend is read.
 kickoff:
   timezone: Europe/London
   hour: 15
@@ -51,59 +59,53 @@ ledger:
   # doesn't touch the ledger.
   lock_after_hour: 10
 
-# ── Bet construction ──────────────────────────────────────────
-# Stakes are per bet and total £20 a week:
-#   banker £10 + 4/1+ acca £1 + double £5 + treble £4
+# ── The bets ──────────────────────────────────────────────────
+# The same three on Saturday and Sunday, each drawn from every kick-off on the
+# day: £10 + £5 + £5 = £20 a day, £40 a weekend.
 stake: 10.0                  # fallback for any bet that doesn't set its own
 
+# The most likely selection priced at evens or longer. Match result only:
+# Double Chance prices are estimated from the match odds, and an estimated
+# 2.02 can easily be 1.95 on the real board — not evens at all.
 banker:
   stake: 10.0
-  min_probability: 0.60      # a banker must genuinely be odds-on to land
-  min_odds: 1.50             # ...but must still pay something on a tenner
-
-# Sunday's single bet. Sunday has no 3pm blackout — the games are spread from
-# lunchtime to the evening — so every kick-off on the day is in scope. Same
-# floors as Saturday, tunable independently. £30 across the weekend in total.
-sunday_banker:
-  stake: 10.0
-  min_probability: 0.60
-  min_odds: 1.50
+  min_odds: 2.00             # evens
+  min_probability: 0.40      # below this it's a punt, not a banker
+  markets: [h2h]
 
 underdog_acca:
-  stake: 1.0                 # long odds, tiny hit rate — stake it accordingly
+  stake: 5.0
   # Back a team when its OPPONENT is priced at 4/1 (5.00 decimal) or longer.
   opponent_min_odds: 5.00
-  # This bet alone looks at the whole Saturday, not just 15:00. Broadcasters
-  # lift the mismatches out into the 12:30 and 17:30 slots, so the 3pm window
-  # is systematically the flattest games on the card and big underdogs rarely
-  # appear in it. The other three bets stay at 15:00.
-  all_kickoffs: true
   # Above this many legs the literal acca is a lottery, so also show a system bet.
   system_bet_threshold: 6
   # "any N from M" — N is this fraction of the legs, rounded down.
   system_bet_ratio: 0.7
 
-double:
+# Where a price you can actually take is longer than the sharp market says it
+# should be. The fair chance is the average of the de-vigged Pinnacle and
+# Betfair Exchange prices; the offer is the better of Sky Bet and the Betfair
+# back price after commission.
+value:
   stake: 5.0
-  min_odds: 1.50             # below this the bet is not worth placing
+  sharp_books: [pinnacle, betfair_ex_uk]
+  place_with: [skybet, betfair_ex_uk]
+  # Commission is taken from exchange winnings, so the price is reduced by it
+  # before comparing. 5% is Betfair's standard UK rate.
+  exchanges: [betfair_ex_uk]
+  exchange_commission: 0.05
+  # An exchange book this far over 100% is thin — wide spreads, stale prices.
+  # It is then neither trusted as a yardstick nor offered as a place to bet.
+  max_exchange_overround: 1.04
+  # Smallest edge worth calling value. Below a few percent it is inside the
+  # noise of the fair-price estimate itself. The best price is backed either
+  # way — this only decides how it is labelled. A negative edge is "least bad".
+  min_edge: 0.03
+  # Past this price the sharp estimate is too noisy, and the hit rate too low,
+  # to tell an edge from luck over any number of weekends you'd care about.
+  max_odds: 8.0
 
-# Constraints on individual legs inside a treble/fourfold/fivefold.
-# Maximising joint probability against a combined-odds target is very nearly a
-# self-cancelling objective, so without these the engine pads the bet with 1.01
-# near-certainties and loads all the real risk onto a single longshot. Both
-# floors keep every leg a selection you'd actually place — and most bookmakers
-# won't count legs shorter than 1/5 towards an accumulator anyway.
-accumulator_legs:
-  min_odds: 1.20
-  min_probability: 0.50   # every leg must be odds-on to count as confident
-
-accumulators:
-  - legs: 3
-    name: Treble
-    stake: 4.0
-    min_odds: 3.0
-
-# Markets eligible as banker, double and accumulator legs.
+# Markets the candidate pool is drawn from. The banker narrows this further.
 eligible_markets:
   - h2h
   - double_chance

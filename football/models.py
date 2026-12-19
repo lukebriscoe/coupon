@@ -21,6 +21,15 @@ SOURCE_DERIVED = "derived"
 # Demo-mode only: an invented price, used so the UI can be explored without a
 # key. Rendered with a loud warning — never treat one as a real quote.
 SOURCE_ILLUSTRATIVE = "illustrative"
+# A real back price on the Betfair Exchange — a value bet can be placed there.
+SOURCE_EXCHANGE = "exchange"
+
+
+BOOKMAKER_NAMES = {
+    "skybet": "Sky Bet",
+    "pinnacle": "Pinnacle",
+    "betfair_ex_uk": "Betfair Exchange",
+}
 
 
 # The fractions a UK bookmaker actually prints, shortest to longest. Converting
@@ -77,6 +86,12 @@ class Selection:
     # Double Chance only: whether a drawn match settles this leg as a winner.
     # False marks the "Home or Away" (12) form, which loses on a draw.
     covers_draw: bool = True
+    # Where to place it. Everything is Sky Bet except a value bet, which can
+    # also be taken on the Betfair Exchange.
+    bookmaker: str = "skybet"
+    # Exchange bets only: the back price as shown on Betfair. `odds` holds the
+    # price net of commission, so returns and expected value are honest.
+    quoted_odds: float | None = None
 
     @property
     def fixture_label(self) -> str:
@@ -91,8 +106,12 @@ class Selection:
         return "Double Chance" if self.market == MARKET_DOUBLE_CHANCE else "Match Result"
 
     @property
+    def bookmaker_label(self) -> str:
+        return BOOKMAKER_NAMES.get(self.bookmaker, self.bookmaker)
+
+    @property
     def is_derived(self) -> bool:
-        return self.price_source != SOURCE_SKYBET
+        return self.price_source not in (SOURCE_SKYBET, SOURCE_EXCHANGE)
 
     def expected_value(self, stake: float) -> float:
         """Expected profit/loss on this stake. Negative is the normal case."""
@@ -102,7 +121,7 @@ class Selection:
 
 @dataclass
 class Fixture:
-    """A single 15:00 kick-off with its prices."""
+    """A single match with its prices."""
 
     id: str
     league_key: str
@@ -115,6 +134,9 @@ class Fixture:
     h2h_prices: dict[str, float] = field(default_factory=dict)
     double_chance_prices: dict[str, float] = field(default_factory=dict)
     price_source: str = SOURCE_SKYBET
+    # Every requested bookmaker's match-result prices, keyed by bookmaker. The
+    # value bet compares Sky Bet against the sharp books in here.
+    bookmaker_prices: dict[str, dict[str, float]] = field(default_factory=dict)
     # Populated by devig.
     fair_probabilities: dict[str, float] = field(default_factory=dict)
     overround: float = 0.0
@@ -147,7 +169,7 @@ class BetLeg:
 class Bet:
     """One recommended bet: a named combination of legs at a combined price."""
 
-    kind: str  # banker | underdog_acca | double | treble | fourfold | fivefold
+    kind: str  # evens_banker | underdog_acca | value (older slips hold retired kinds)
     title: str
     legs: list[BetLeg]
     stake: float
@@ -202,14 +224,15 @@ class Bet:
 
 @dataclass
 class Slip:
-    """Every recommendation for one Saturday."""
+    """Every recommendation for one match day."""
 
     date: str  # ISO date
     generated_at: str
-    fixtures: list[Fixture]  # the 15:00 window, which most bets are built from
+    fixtures: list[Fixture]  # every kick-off on the day — all bets use them all
     bets: list[Bet]
     stake: float
-    # The whole Saturday. Shown on the card, and the 4/1+ acca selects from it.
+    # The same day, kept separately for the card. Equal to `fixtures` now that
+    # nothing is restricted to 15:00.
     all_fixtures: list[Fixture] = field(default_factory=list)
 
     @property

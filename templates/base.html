@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Coupon{% endblock %}</title>
-  <meta name="description" content="Sky Bet prices for every UK football fixture kicking off at 15:00 on a Saturday, turned into four recommended bets.">
+  <meta name="description" content="Sky Bet prices for the UK weekend football card, turned into three bets for each of Saturday and Sunday.">
   <meta name="theme-color" content="#e8e2d4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#14160f" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
@@ -19,7 +19,7 @@
 <div class="sheet">
 
   <header class="masthead">
-    <p class="kicker">Saturday &middot; 15:00 kick-off</p>
+    <p class="kicker">Saturday &middot; Sunday</p>
     <h1>Coupon</h1>
     <nav>
       <a href="{{ url_for('index') }}" class="{{ 'on' if request.endpoint == 'index' }}">Coupon</a>
@@ -71,8 +71,8 @@
 
   <footer class="smallprint">
     <p>
-      Recommendations only — nothing here places a bet. Prices are Sky Bet's, via
-      The Odds API. Every price carries the bookmaker's margin, which makes
+      Recommendations only — nothing here places a bet. Prices are Sky Bet's, with
+      Pinnacle and the Betfair Exchange as the yardstick, via The Odds API. Every price carries the bookmaker's margin, which makes
       accumulators negative expected value on average; the expected-value figure
       on each bet shows exactly how much. Stake only what you can afford to lose.
       <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a>
