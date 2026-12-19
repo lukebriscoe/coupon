@@ -3839,7 +3839,7 @@
         "kind": "evens_banker",
         "title": "Evens Banker",
         "stake": 10.0,
-        "status": "pending",
+        "status": "lost",
         "returns": 0.0,
         "note": null,
         "unavailable_reason": null,
@@ -3858,7 +3858,7 @@
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
-            "result": "pending"
+            "result": "lost"
           }
         ],
         "combined_odds": 2.0,
@@ -3868,8 +3868,8 @@
         "kind": "value",
         "title": "Value Bet",
         "stake": 5.0,
-        "status": "pending",
-        "returns": 0.0,
+        "status": "won",
+        "returns": 17.5,
         "note": "Fair price 3.37, from Pinnacle and Betfair Exchange with the margin removed: a 3.9% edge.",
         "unavailable_reason": null,
         "legs": [
@@ -3887,7 +3887,7 @@
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
-            "result": "pending"
+            "result": "won"
           }
         ],
         "combined_odds": 3.5,
@@ -3897,7 +3897,7 @@
         "kind": "underdog_acca",
         "title": "Opponents 4/1+ Acca",
         "stake": 5.0,
-        "status": "pending",
+        "status": "lost",
         "returns": 0.0,
         "note": null,
         "unavailable_reason": null,
@@ -3916,7 +3916,7 @@
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
-            "result": "pending"
+            "result": "lost"
           },
           {
             "fixture_id": "071f9e0e91b0a046d4ea64ceb0634310",
@@ -3932,7 +3932,7 @@
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "db105e76eb13ff904ca46ec5c40a3edf",
@@ -3948,7 +3948,7 @@
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "02ace7616ffddd2ba9e6334067f28600",
@@ -3964,7 +3964,7 @@
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "9fdbfdbfc4a79ce2b9adf5bcd893a9fb",
@@ -3980,7 +3980,7 @@
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
-            "result": "pending"
+            "result": "won"
           }
         ],
         "combined_odds": 5.04,
@@ -3990,7 +3990,7 @@
   },
   {
     "date": "2026-12-20",
-    "generated_at": "2026-12-19T14:26:49+00:00",
+    "generated_at": "2026-12-19T23:56:42+00:00",
     "stake": 20.0,
     "fixture_count": 5,
     "bets": [
@@ -4013,7 +4013,7 @@
             "market": "h2h",
             "label": "Nottingham Forest",
             "odds": 2.1,
-            "fair_probability": 0.44321329639889195,
+            "fair_probability": 0.4436536180308422,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
@@ -4021,7 +4021,7 @@
           }
         ],
         "combined_odds": 2.1,
-        "joint_probability": 0.44321329639889195
+        "joint_probability": 0.4436536180308422
       },
       {
         "kind": "value",
@@ -4029,7 +4029,7 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 7.29, from Pinnacle and Betfair Exchange with the margin removed, so this is a -0.3% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 7.60 on the Betfair Exchange; 7.27 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 1.44, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.7% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.42 on the Betfair Exchange; 1.40 is that price after 5% commission, and the figures below use it.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -4040,17 +4040,17 @@
             "away_team": "Manchester United",
             "kickoff": "2026-12-20T16:30:00+00:00",
             "market": "h2h",
-            "label": "Manchester United",
-            "odds": 7.27,
-            "fair_probability": 0.13720696072956623,
+            "label": "Arsenal",
+            "odds": 1.4,
+            "fair_probability": 0.6946462394920658,
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 7.6,
+            "quoted_odds": 1.42,
             "result": "pending"
           }
         ],
-        "combined_odds": 7.27,
-        "joint_probability": 0.13720696072956623
+        "combined_odds": 1.4,
+        "joint_probability": 0.6946462394920658
       },
       {
         "kind": "underdog_acca",
@@ -4087,7 +4087,7 @@
             "market": "h2h",
             "label": "Arsenal",
             "odds": 1.36,
-            "fair_probability": 0.681069753517613,
+            "fair_probability": 0.6819953234606391,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
@@ -4095,7 +4095,7 @@
           }
         ],
         "combined_odds": 1.75,
-        "joint_probability": 0.4942885829355889
+        "joint_probability": 0.49496031832419374
       }
     ]
   }
