@@ -4042,5 +4042,116 @@
         "joint_probability": 0.2633610502322637
       }
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "generated_at": "2026-12-19T13:20:49+00:00",
+    "stake": 20.0,
+    "fixture_count": 5,
+    "bets": [
+      {
+        "kind": "evens_banker",
+        "title": "Evens Banker",
+        "stake": 10.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "4f187b95a94aa710c1110225c05a7313",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Nottingham Forest",
+            "away_team": "Everton",
+            "kickoff": "2026-12-20T14:00:00+00:00",
+            "market": "h2h",
+            "label": "Nottingham Forest",
+            "odds": 2.1,
+            "fair_probability": 0.44321329639889195,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 2.1,
+        "joint_probability": 0.44321329639889195
+      },
+      {
+        "kind": "value",
+        "title": "Value Bet",
+        "stake": 5.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": "Back at 7.80 on the Betfair Exchange; 7.46 is that price after 5% commission, and the figures below use it. Fair price 7.36, from Pinnacle and Betfair Exchange with the margin removed: a 1.3% edge, under the 3% that would make it a confident call.",
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "62a071dd8ec7c330800083b0cec9f74c",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Arsenal",
+            "away_team": "Manchester United",
+            "kickoff": "2026-12-20T16:30:00+00:00",
+            "market": "h2h",
+            "label": "Manchester United",
+            "odds": 7.46,
+            "fair_probability": 0.13583933134150888,
+            "price_source": "exchange",
+            "bookmaker": "betfair_ex_uk",
+            "quoted_odds": 7.8,
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 7.46,
+        "joint_probability": 0.13583933134150888
+      },
+      {
+        "kind": "underdog_acca",
+        "title": "Opponents 4/1+ Acca",
+        "stake": 5.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "e659a79df5633ddadf312a6330fbc67b",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Brighton and Hove Albion",
+            "away_team": "Ipswich Town",
+            "kickoff": "2026-12-20T14:00:00+00:00",
+            "market": "h2h",
+            "label": "Brighton and Hove Albion",
+            "odds": 1.29,
+            "fair_probability": 0.725753243897075,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          },
+          {
+            "fixture_id": "62a071dd8ec7c330800083b0cec9f74c",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Arsenal",
+            "away_team": "Manchester United",
+            "kickoff": "2026-12-20T16:30:00+00:00",
+            "market": "h2h",
+            "label": "Arsenal",
+            "odds": 1.36,
+            "fair_probability": 0.681069753517613,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 1.75,
+        "joint_probability": 0.4942885829355889
+      }
+    ]
   }
 ]
