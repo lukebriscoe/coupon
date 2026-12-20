@@ -4101,7 +4101,7 @@
   },
   {
     "date": "2026-12-26",
-    "generated_at": "2026-12-20T11:26:54+00:00",
+    "generated_at": "2026-12-20T14:09:30+00:00",
     "stake": 20.0,
     "fixture_count": 43,
     "bets": [
@@ -4140,28 +4140,28 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 4.73, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.4% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 4.80 on the Betfair Exchange; 4.61 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 1.62, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.8% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.60 on the Betfair Exchange; 1.57 is that price after 5% commission, and the figures below use it.",
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "7064340b123ba9c9621fc6e531258efa",
+            "fixture_id": "680ffa7384c1137e4ff2049506e55af2",
             "league_key": "soccer_epl",
             "league_short": "PL",
-            "home_team": "Everton",
-            "away_team": "Sunderland",
-            "kickoff": "2026-12-26T15:00:00+00:00",
+            "home_team": "Hull City",
+            "away_team": "Liverpool",
+            "kickoff": "2026-12-26T17:30:00+00:00",
             "market": "h2h",
-            "label": "Sunderland",
-            "odds": 4.61,
-            "fair_probability": 0.2116162671131845,
+            "label": "Liverpool",
+            "odds": 1.57,
+            "fair_probability": 0.618817690143699,
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 4.8,
+            "quoted_odds": 1.6,
             "result": "pending"
           }
         ],
-        "combined_odds": 4.61,
-        "joint_probability": 0.2116162671131845
+        "combined_odds": 1.57,
+        "joint_probability": 0.618817690143699
       },
       {
         "kind": "underdog_acca",
@@ -4169,7 +4169,7 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "All 6 legs landing is a 8.19% shot \u2014 this is a lottery ticket, not a strategy. The same 6 selections as an \u201cany 4 from 6\u201d system bet (15 lines) pays out 67.1% of the time, which keeps the idea intact at a realistic hit rate.",
+        "note": "All 6 legs landing is a 8.29% shot \u2014 this is a lottery ticket, not a strategy. The same 6 selections as an \u201cany 4 from 6\u201d system bet (15 lines) pays out 67.4% of the time, which keeps the idea intact at a realistic hit rate.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -4262,7 +4262,7 @@
             "market": "h2h",
             "label": "Barnet",
             "odds": 1.5,
-            "fair_probability": 0.5900621118012422,
+            "fair_probability": 0.5970149253731343,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
@@ -4270,7 +4270,7 @@
           }
         ],
         "combined_odds": 6.59,
-        "joint_probability": 0.08190583679543004
+        "joint_probability": 0.08287094877652307
       }
     ]
   }
