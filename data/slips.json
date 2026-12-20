@@ -4098,5 +4098,180 @@
         "joint_probability": 0.49496031832419374
       }
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "generated_at": "2026-12-20T11:26:54+00:00",
+    "stake": 20.0,
+    "fixture_count": 43,
+    "bets": [
+      {
+        "kind": "evens_banker",
+        "title": "Evens Banker",
+        "stake": 10.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "314e3c225a7fd237280c9630b2cec9f2",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Cardiff City",
+            "away_team": "Millwall",
+            "kickoff": "2026-12-26T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Cardiff City",
+            "odds": 2.0,
+            "fair_probability": 0.46776611694152925,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 2.0,
+        "joint_probability": 0.46776611694152925
+      },
+      {
+        "kind": "value",
+        "title": "Value Bet",
+        "stake": 5.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": "Least bad: nothing beats the sharp line today. Fair price 4.73, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.4% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 4.80 on the Betfair Exchange; 4.61 is that price after 5% commission, and the figures below use it.",
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "7064340b123ba9c9621fc6e531258efa",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Everton",
+            "away_team": "Sunderland",
+            "kickoff": "2026-12-26T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Sunderland",
+            "odds": 4.61,
+            "fair_probability": 0.2116162671131845,
+            "price_source": "exchange",
+            "bookmaker": "betfair_ex_uk",
+            "quoted_odds": 4.8,
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 4.61,
+        "joint_probability": 0.2116162671131845
+      },
+      {
+        "kind": "underdog_acca",
+        "title": "Opponents 4/1+ Acca",
+        "stake": 5.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": "All 6 legs landing is a 8.19% shot \u2014 this is a lottery ticket, not a strategy. The same 6 selections as an \u201cany 4 from 6\u201d system bet (15 lines) pays out 67.1% of the time, which keeps the idea intact at a realistic hit rate.",
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "680ffa7384c1137e4ff2049506e55af2",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Hull City",
+            "away_team": "Liverpool",
+            "kickoff": "2026-12-26T17:30:00+00:00",
+            "market": "h2h",
+            "label": "Liverpool",
+            "odds": 1.55,
+            "fair_probability": 0.6008583690987125,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          },
+          {
+            "fixture_id": "9f478edaec4fc063be0265735992857e",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Wolverhampton Wanderers",
+            "away_team": "Swansea City",
+            "kickoff": "2026-12-26T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Wolverhampton Wanderers",
+            "odds": 1.5,
+            "fair_probability": 0.6221653026800774,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          },
+          {
+            "fixture_id": "af9a1f698e37f88871e6429707c2c3dd",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Huddersfield Town",
+            "away_team": "Blackpool",
+            "kickoff": "2026-12-26T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Huddersfield Town",
+            "odds": 1.29,
+            "fair_probability": 0.6933438985736925,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          },
+          {
+            "fixture_id": "2caa9b855ce533c02bbd92cf2045e0b7",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Leicester City",
+            "away_team": "Wimbledon",
+            "kickoff": "2026-12-26T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Leicester City",
+            "odds": 1.22,
+            "fair_probability": 0.7276335372912187,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          },
+          {
+            "fixture_id": "ca6a4b229dcd0334375cec5c0f041345",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Luton",
+            "away_team": "Bromley FC",
+            "kickoff": "2026-12-26T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Luton",
+            "odds": 1.2,
+            "fair_probability": 0.736,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          },
+          {
+            "fixture_id": "ca0a9c9653ecde0d617341e8cf7004a7",
+            "league_key": "soccer_england_league2",
+            "league_short": "L2",
+            "home_team": "Barnet",
+            "away_team": "Colchester United",
+            "kickoff": "2026-12-26T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Barnet",
+            "odds": 1.5,
+            "fair_probability": 0.5900621118012422,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 6.59,
+        "joint_probability": 0.08190583679543004
+      }
+    ]
   }
 ]
