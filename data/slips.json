@@ -3998,8 +3998,8 @@
         "kind": "evens_banker",
         "title": "Evens Banker",
         "stake": 10.0,
-        "status": "pending",
-        "returns": 0.0,
+        "status": "won",
+        "returns": 21.0,
         "note": null,
         "unavailable_reason": null,
         "legs": [
@@ -4017,7 +4017,7 @@
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
-            "result": "pending"
+            "result": "won"
           }
         ],
         "combined_odds": 2.1,
@@ -4027,8 +4027,8 @@
         "kind": "value",
         "title": "Value Bet",
         "stake": 5.0,
-        "status": "pending",
-        "returns": 0.0,
+        "status": "won",
+        "returns": 7.0,
         "note": "Least bad: nothing beats the sharp line today. Fair price 1.44, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.7% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.42 on the Betfair Exchange; 1.40 is that price after 5% commission, and the figures below use it.",
         "unavailable_reason": null,
         "legs": [
@@ -4046,7 +4046,7 @@
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
             "quoted_odds": 1.42,
-            "result": "pending"
+            "result": "won"
           }
         ],
         "combined_odds": 1.4,
@@ -4056,8 +4056,8 @@
         "kind": "underdog_acca",
         "title": "Opponents 4/1+ Acca",
         "stake": 5.0,
-        "status": "pending",
-        "returns": 0.0,
+        "status": "won",
+        "returns": 8.75,
         "note": null,
         "unavailable_reason": null,
         "legs": [
@@ -4075,7 +4075,7 @@
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
-            "result": "pending"
+            "result": "won"
           },
           {
             "fixture_id": "62a071dd8ec7c330800083b0cec9f74c",
@@ -4091,7 +4091,7 @@
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
-            "result": "pending"
+            "result": "won"
           }
         ],
         "combined_odds": 1.75,
@@ -4101,7 +4101,7 @@
   },
   {
     "date": "2026-12-26",
-    "generated_at": "2026-12-20T14:09:30+00:00",
+    "generated_at": "2026-12-21T00:32:56+00:00",
     "stake": 20.0,
     "fixture_count": 43,
     "bets": [
@@ -4140,7 +4140,7 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 1.62, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.8% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.60 on the Betfair Exchange; 1.57 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 6.23, from Pinnacle and Betfair Exchange with the margin removed, so this is a -1.6% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 6.40 on the Betfair Exchange; 6.13 is that price after 5% commission, and the figures below use it.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -4151,17 +4151,17 @@
             "away_team": "Liverpool",
             "kickoff": "2026-12-26T17:30:00+00:00",
             "market": "h2h",
-            "label": "Liverpool",
-            "odds": 1.57,
-            "fair_probability": 0.618817690143699,
+            "label": "Hull City",
+            "odds": 6.13,
+            "fair_probability": 0.16060351352480468,
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 1.6,
+            "quoted_odds": 6.4,
             "result": "pending"
           }
         ],
-        "combined_odds": 1.57,
-        "joint_probability": 0.618817690143699
+        "combined_odds": 6.13,
+        "joint_probability": 0.16060351352480468
       },
       {
         "kind": "underdog_acca",
@@ -4169,7 +4169,7 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "All 6 legs landing is a 8.29% shot \u2014 this is a lottery ticket, not a strategy. The same 6 selections as an \u201cany 4 from 6\u201d system bet (15 lines) pays out 67.4% of the time, which keeps the idea intact at a realistic hit rate.",
+        "note": "All 6 legs landing is a 8.58% shot \u2014 this is a lottery ticket, not a strategy. The same 6 selections as an \u201cany 4 from 6\u201d system bet (15 lines) pays out 68.1% of the time, which keeps the idea intact at a realistic hit rate.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -4181,8 +4181,8 @@
             "kickoff": "2026-12-26T17:30:00+00:00",
             "market": "h2h",
             "label": "Liverpool",
-            "odds": 1.55,
-            "fair_probability": 0.6008583690987125,
+            "odds": 1.5,
+            "fair_probability": 0.6221653026800774,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
@@ -4269,8 +4269,103 @@
             "result": "pending"
           }
         ],
-        "combined_odds": 6.59,
-        "joint_probability": 0.08287094877652307
+        "combined_odds": 6.37,
+        "joint_probability": 0.08580962100314889
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "generated_at": "2026-12-21T00:32:56+00:00",
+    "stake": 20.0,
+    "fixture_count": 3,
+    "bets": [
+      {
+        "kind": "evens_banker",
+        "title": "Evens Banker",
+        "stake": 10.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "5b74cd66d034e40568553b0e702b69f1",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Manchester United",
+            "away_team": "Nottingham Forest",
+            "kickoff": "2026-12-27T16:30:00+00:00",
+            "market": "h2h",
+            "label": "Manchester United",
+            "odds": 2.15,
+            "fair_probability": 0.4365343242714649,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 2.15,
+        "joint_probability": 0.4365343242714649
+      },
+      {
+        "kind": "value",
+        "title": "Value Bet",
+        "stake": 5.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": "Least bad: nothing beats the sharp line today. Fair price 7.16, from Pinnacle and Betfair Exchange with the margin removed, so this is a -1.1% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 7.40 on the Betfair Exchange; 7.08 is that price after 5% commission, and the figures below use it.",
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "66cb0f1b125af7ca4659af3183762b24",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Crystal Palace",
+            "away_team": "Arsenal",
+            "kickoff": "2026-12-27T19:00:00+00:00",
+            "market": "h2h",
+            "label": "Crystal Palace",
+            "odds": 7.08,
+            "fair_probability": 0.1396660051389606,
+            "price_source": "exchange",
+            "bookmaker": "betfair_ex_uk",
+            "quoted_odds": 7.4,
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 7.08,
+        "joint_probability": 0.1396660051389606
+      },
+      {
+        "kind": "underdog_acca",
+        "title": "Opponents 4/1+ Acca",
+        "stake": 5.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "66cb0f1b125af7ca4659af3183762b24",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Crystal Palace",
+            "away_team": "Arsenal",
+            "kickoff": "2026-12-27T19:00:00+00:00",
+            "market": "h2h",
+            "label": "Arsenal",
+            "odds": 1.44,
+            "fair_probability": 0.6410256410256411,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 1.44,
+        "joint_probability": 0.6410256410256411
       }
     ]
   }
