@@ -4101,7 +4101,7 @@
   },
   {
     "date": "2026-12-26",
-    "generated_at": "2026-12-21T16:43:43+00:00",
+    "generated_at": "2026-12-22T14:51:40+00:00",
     "stake": 20.0,
     "fixture_count": 43,
     "bets": [
@@ -4140,28 +4140,28 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 4.72, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.3% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 4.80 on the Betfair Exchange; 4.61 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 4.81, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.0% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 4.90 on the Betfair Exchange; 4.71 is that price after 5% commission, and the figures below use it.",
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "a9308d139486c3c9767c76add61aada4",
-            "league_key": "soccer_epl",
-            "league_short": "PL",
-            "home_team": "Ipswich Town",
-            "away_team": "Brentford",
+            "fixture_id": "61bf45ee8c5c3d4adbe8352cdab1a3fc",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "West Ham United",
+            "away_team": "Norwich City",
             "kickoff": "2026-12-26T15:00:00+00:00",
             "market": "h2h",
-            "label": "Ipswich Town",
-            "odds": 4.61,
-            "fair_probability": 0.21185613956051508,
+            "label": "Norwich City",
+            "odds": 4.71,
+            "fair_probability": 0.20799488168384156,
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 4.8,
+            "quoted_odds": 4.9,
             "result": "pending"
           }
         ],
-        "combined_odds": 4.61,
-        "joint_probability": 0.21185613956051508
+        "combined_odds": 4.71,
+        "joint_probability": 0.20799488168384156
       },
       {
         "kind": "underdog_acca",
@@ -4169,7 +4169,7 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "All 6 legs landing is a 8.58% shot \u2014 this is a lottery ticket, not a strategy. The same 6 selections as an \u201cany 4 from 6\u201d system bet (15 lines) pays out 68.1% of the time, which keeps the idea intact at a realistic hit rate.",
+        "note": null,
         "unavailable_reason": null,
         "legs": [
           {
@@ -4197,8 +4197,8 @@
             "kickoff": "2026-12-26T15:00:00+00:00",
             "market": "h2h",
             "label": "Wolverhampton Wanderers",
-            "odds": 1.5,
-            "fair_probability": 0.6221653026800774,
+            "odds": 1.53,
+            "fair_probability": 0.6129214075959531,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
@@ -4251,32 +4251,16 @@
             "bookmaker": "skybet",
             "quoted_odds": null,
             "result": "pending"
-          },
-          {
-            "fixture_id": "ca0a9c9653ecde0d617341e8cf7004a7",
-            "league_key": "soccer_england_league2",
-            "league_short": "L2",
-            "home_team": "Barnet",
-            "away_team": "Colchester United",
-            "kickoff": "2026-12-26T15:00:00+00:00",
-            "market": "h2h",
-            "label": "Barnet",
-            "odds": 1.5,
-            "fair_probability": 0.5970149253731343,
-            "price_source": "skybet",
-            "bookmaker": "skybet",
-            "quoted_odds": null,
-            "result": "pending"
           }
         ],
-        "combined_odds": 6.37,
-        "joint_probability": 0.08580962100314889
+        "combined_odds": 4.33,
+        "joint_probability": 0.1415956130181845
       }
     ]
   },
   {
     "date": "2026-12-27",
-    "generated_at": "2026-12-21T16:43:43+00:00",
+    "generated_at": "2026-12-22T14:51:40+00:00",
     "stake": 20.0,
     "fixture_count": 3,
     "bets": [
@@ -4315,7 +4299,7 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 3.39, from Pinnacle and Betfair Exchange with the margin removed, so this is a -1.8% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 3.45 on the Betfair Exchange; 3.33 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 3.45, from Pinnacle and Betfair Exchange with the margin removed, so this is a -1.9% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 3.50 on the Betfair Exchange; 3.38 is that price after 5% commission, and the figures below use it.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -4327,16 +4311,16 @@
             "kickoff": "2026-12-27T16:30:00+00:00",
             "market": "h2h",
             "label": "Nottingham Forest",
-            "odds": 3.33,
-            "fair_probability": 0.2947827308866168,
+            "odds": 3.38,
+            "fair_probability": 0.2901763432518217,
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 3.45,
+            "quoted_odds": 3.5,
             "result": "pending"
           }
         ],
-        "combined_odds": 3.33,
-        "joint_probability": 0.2947827308866168
+        "combined_odds": 3.38,
+        "joint_probability": 0.2901763432518217
       },
       {
         "kind": "underdog_acca",
@@ -4357,7 +4341,7 @@
             "market": "h2h",
             "label": "Arsenal",
             "odds": 1.44,
-            "fair_probability": 0.6479019245504124,
+            "fair_probability": 0.6487025948103793,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
@@ -4365,7 +4349,7 @@
           }
         ],
         "combined_odds": 1.44,
-        "joint_probability": 0.6479019245504124
+        "joint_probability": 0.6487025948103793
       }
     ]
   }
