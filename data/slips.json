@@ -4101,7 +4101,7 @@
   },
   {
     "date": "2026-12-26",
-    "generated_at": "2026-12-22T14:51:40+00:00",
+    "generated_at": "2026-12-23T14:43:06+00:00",
     "stake": 20.0,
     "fixture_count": 43,
     "bets": [
@@ -4140,28 +4140,28 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 4.81, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.0% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 4.90 on the Betfair Exchange; 4.71 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 5.16, from Pinnacle and Betfair Exchange with the margin removed, so this is a -1.6% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 5.30 on the Betfair Exchange; 5.08 is that price after 5% commission, and the figures below use it.",
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "61bf45ee8c5c3d4adbe8352cdab1a3fc",
+            "fixture_id": "1ce889191716c2463b6fc13c224fcdab",
             "league_key": "soccer_efl_champ",
             "league_short": "CH",
-            "home_team": "West Ham United",
-            "away_team": "Norwich City",
+            "home_team": "Queens Park Rangers",
+            "away_team": "Bristol City",
             "kickoff": "2026-12-26T15:00:00+00:00",
             "market": "h2h",
-            "label": "Norwich City",
-            "odds": 4.71,
-            "fair_probability": 0.20799488168384156,
+            "label": "Bristol City",
+            "odds": 5.08,
+            "fair_probability": 0.1937620928133471,
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 4.9,
+            "quoted_odds": 5.3,
             "result": "pending"
           }
         ],
-        "combined_odds": 4.71,
-        "joint_probability": 0.20799488168384156
+        "combined_odds": 5.08,
+        "joint_probability": 0.1937620928133471
       },
       {
         "kind": "underdog_acca",
@@ -4169,7 +4169,7 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": null,
+        "note": "All 6 legs landing is a 7.85% shot \u2014 this is a lottery ticket, not a strategy. The same 6 selections as an \u201cany 4 from 6\u201d system bet (15 lines) pays out 66.2% of the time, which keeps the idea intact at a realistic hit rate.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -4181,8 +4181,24 @@
             "kickoff": "2026-12-26T17:30:00+00:00",
             "market": "h2h",
             "label": "Liverpool",
-            "odds": 1.5,
-            "fair_probability": 0.6221653026800774,
+            "odds": 1.53,
+            "fair_probability": 0.6133566993028305,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          },
+          {
+            "fixture_id": "1ce889191716c2463b6fc13c224fcdab",
+            "league_key": "soccer_efl_champ",
+            "league_short": "CH",
+            "home_team": "Queens Park Rangers",
+            "away_team": "Bristol City",
+            "kickoff": "2026-12-26T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Queens Park Rangers",
+            "odds": 1.62,
+            "fair_probability": 0.574915973819211,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
@@ -4229,8 +4245,8 @@
             "kickoff": "2026-12-26T15:00:00+00:00",
             "market": "h2h",
             "label": "Leicester City",
-            "odds": 1.22,
-            "fair_probability": 0.7276335372912187,
+            "odds": 1.25,
+            "fair_probability": 0.711864406779661,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
@@ -4253,14 +4269,14 @@
             "result": "pending"
           }
         ],
-        "combined_odds": 4.33,
-        "joint_probability": 0.1415956130181845
+        "combined_odds": 7.34,
+        "joint_probability": 0.07851381316503005
       }
     ]
   },
   {
     "date": "2026-12-27",
-    "generated_at": "2026-12-22T14:51:40+00:00",
+    "generated_at": "2026-12-23T14:43:06+00:00",
     "stake": 20.0,
     "fixture_count": 3,
     "bets": [
@@ -4283,7 +4299,7 @@
             "market": "h2h",
             "label": "Manchester United",
             "odds": 2.05,
-            "fair_probability": 0.45247446975648076,
+            "fair_probability": 0.4545013110614742,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
@@ -4291,7 +4307,7 @@
           }
         ],
         "combined_odds": 2.05,
-        "joint_probability": 0.45247446975648076
+        "joint_probability": 0.4545013110614742
       },
       {
         "kind": "value",
@@ -4299,28 +4315,28 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 3.45, from Pinnacle and Betfair Exchange with the margin removed, so this is a -1.9% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 3.50 on the Betfair Exchange; 3.38 is that price after 5% commission, and the figures below use it.",
+        "note": "Back at 8.00 on the Betfair Exchange; 7.65 is that price after 5% commission, and the figures below use it. Fair price 7.61, from Pinnacle and Betfair Exchange with the margin removed: a 0.5% edge, under the 3% that would make it a confident call.",
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "5b74cd66d034e40568553b0e702b69f1",
+            "fixture_id": "66cb0f1b125af7ca4659af3183762b24",
             "league_key": "soccer_epl",
             "league_short": "PL",
-            "home_team": "Manchester United",
-            "away_team": "Nottingham Forest",
-            "kickoff": "2026-12-27T16:30:00+00:00",
+            "home_team": "Crystal Palace",
+            "away_team": "Arsenal",
+            "kickoff": "2026-12-27T19:00:00+00:00",
             "market": "h2h",
-            "label": "Nottingham Forest",
-            "odds": 3.38,
-            "fair_probability": 0.2901763432518217,
+            "label": "Crystal Palace",
+            "odds": 7.65,
+            "fair_probability": 0.1313657139946063,
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 3.5,
+            "quoted_odds": 8.0,
             "result": "pending"
           }
         ],
-        "combined_odds": 3.38,
-        "joint_probability": 0.2901763432518217
+        "combined_odds": 7.65,
+        "joint_probability": 0.1313657139946063
       },
       {
         "kind": "underdog_acca",
@@ -4340,16 +4356,16 @@
             "kickoff": "2026-12-27T19:00:00+00:00",
             "market": "h2h",
             "label": "Arsenal",
-            "odds": 1.44,
-            "fair_probability": 0.6487025948103793,
+            "odds": 1.4,
+            "fair_probability": 0.661764705882353,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
             "result": "pending"
           }
         ],
-        "combined_odds": 1.44,
-        "joint_probability": 0.6487025948103793
+        "combined_odds": 1.4,
+        "joint_probability": 0.661764705882353
       }
     ]
   }
