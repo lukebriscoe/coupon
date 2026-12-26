@@ -4292,7 +4292,7 @@
   },
   {
     "date": "2026-12-27",
-    "generated_at": "2026-12-26T13:57:57+00:00",
+    "generated_at": "2026-12-26T15:03:14+00:00",
     "stake": 20.0,
     "fixture_count": 3,
     "bets": [
@@ -4331,28 +4331,28 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 1.44, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.1% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.43 on the Betfair Exchange; 1.41 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 4.49, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.0% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs.",
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "66cb0f1b125af7ca4659af3183762b24",
+            "fixture_id": "35e5fdddd98872b3c4efe4a58ce46563",
             "league_key": "soccer_epl",
             "league_short": "PL",
-            "home_team": "Crystal Palace",
-            "away_team": "Arsenal",
-            "kickoff": "2026-12-27T19:00:00+00:00",
+            "home_team": "Coventry City",
+            "away_team": "Chelsea",
+            "kickoff": "2026-12-27T14:00:00+00:00",
             "market": "h2h",
-            "label": "Arsenal",
-            "odds": 1.41,
-            "fair_probability": 0.6940976553546504,
-            "price_source": "exchange",
-            "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 1.43,
+            "label": "Draw",
+            "odds": 4.4,
+            "fair_probability": 0.2227731797425549,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
             "result": "pending"
           }
         ],
-        "combined_odds": 1.41,
-        "joint_probability": 0.6940976553546504
+        "combined_odds": 4.4,
+        "joint_probability": 0.2227731797425549
       },
       {
         "kind": "underdog_acca",
