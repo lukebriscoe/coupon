@@ -4292,7 +4292,7 @@
   },
   {
     "date": "2026-12-27",
-    "generated_at": "2026-12-26T11:30:13+00:00",
+    "generated_at": "2026-12-26T13:57:57+00:00",
     "stake": 20.0,
     "fixture_count": 3,
     "bets": [
@@ -4331,7 +4331,7 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 1.45, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.6% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.43 on the Betfair Exchange; 1.41 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 1.44, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.1% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.43 on the Betfair Exchange; 1.41 is that price after 5% commission, and the figures below use it.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -4344,7 +4344,7 @@
             "market": "h2h",
             "label": "Arsenal",
             "odds": 1.41,
-            "fair_probability": 0.6907880322199178,
+            "fair_probability": 0.6940976553546504,
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
             "quoted_odds": 1.43,
@@ -4352,7 +4352,7 @@
           }
         ],
         "combined_odds": 1.41,
-        "joint_probability": 0.6907880322199178
+        "joint_probability": 0.6940976553546504
       },
       {
         "kind": "underdog_acca",
