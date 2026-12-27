@@ -4387,9 +4387,9 @@
   },
   {
     "date": "2027-01-02",
-    "generated_at": "2026-12-27T00:58:30+00:00",
+    "generated_at": "2026-12-27T12:27:05+00:00",
     "stake": 20.0,
-    "fixture_count": 5,
+    "fixture_count": 11,
     "bets": [
       {
         "kind": "evens_banker",
@@ -4401,24 +4401,98 @@
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "0276df663d26b2c7adf88cba58ec14d6",
-            "league_key": "soccer_england_league1",
-            "league_short": "L1",
-            "home_team": "Plymouth Argyle",
-            "away_team": "Luton",
-            "kickoff": "2027-01-02T15:00:00+00:00",
+            "fixture_id": "abc1f8407d11fdad443f46c5e26ae3ed",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Bournemouth",
+            "away_team": "Aston Villa",
+            "kickoff": "2027-01-02T17:30:00+00:00",
             "market": "h2h",
-            "label": "Luton",
-            "odds": 2.1,
-            "fair_probability": 0.4261096605744125,
+            "label": "Bournemouth",
+            "odds": 2.15,
+            "fair_probability": 0.43217286914765907,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
             "result": "pending"
           }
         ],
-        "combined_odds": 2.1,
-        "joint_probability": 0.4261096605744125
+        "combined_odds": 2.15,
+        "joint_probability": 0.43217286914765907
+      },
+      {
+        "kind": "value",
+        "title": "Value Bet",
+        "stake": 5.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": "Least bad: nothing beats the sharp line today. Fair price 1.32, from Pinnacle and Betfair Exchange with the margin removed, so this is a -4.0% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.28 on the Betfair Exchange; 1.27 is that price after 5% commission, and the figures below use it.",
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "0adfaae378e6b3c226a470a9b771409e",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Liverpool",
+            "away_team": "Coventry City",
+            "kickoff": "2027-01-02T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Liverpool",
+            "odds": 1.27,
+            "fair_probability": 0.7555884942792614,
+            "price_source": "exchange",
+            "bookmaker": "betfair_ex_uk",
+            "quoted_odds": 1.28,
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 1.27,
+        "joint_probability": 0.7555884942792614
+      },
+      {
+        "kind": "underdog_acca",
+        "title": "Opponents 4/1+ Acca",
+        "stake": 5.0,
+        "status": "pending",
+        "returns": 0.0,
+        "note": null,
+        "unavailable_reason": null,
+        "legs": [
+          {
+            "fixture_id": "b8a1f873d3951ef7d81eac51e422e5e3",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Arsenal",
+            "away_team": "Ipswich Town",
+            "kickoff": "2027-01-02T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Arsenal",
+            "odds": 1.17,
+            "fair_probability": 0.7921647702722168,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          },
+          {
+            "fixture_id": "0adfaae378e6b3c226a470a9b771409e",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Liverpool",
+            "away_team": "Coventry City",
+            "kickoff": "2027-01-02T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Liverpool",
+            "odds": 1.25,
+            "fair_probability": 0.7466216216216217,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          }
+        ],
+        "combined_odds": 1.46,
+        "joint_probability": 0.5914473453721619
       }
     ]
   }
