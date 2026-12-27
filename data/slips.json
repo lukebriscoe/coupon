@@ -4387,7 +4387,7 @@
   },
   {
     "date": "2027-01-02",
-    "generated_at": "2026-12-27T12:27:05+00:00",
+    "generated_at": "2026-12-27T15:10:14+00:00",
     "stake": 20.0,
     "fixture_count": 11,
     "bets": [
@@ -4401,24 +4401,24 @@
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "abc1f8407d11fdad443f46c5e26ae3ed",
+            "fixture_id": "ffc65ae8ead9100f9beb4b2f1733b70f",
             "league_key": "soccer_epl",
             "league_short": "PL",
-            "home_team": "Bournemouth",
-            "away_team": "Aston Villa",
-            "kickoff": "2027-01-02T17:30:00+00:00",
+            "home_team": "Sunderland",
+            "away_team": "Hull City",
+            "kickoff": "2027-01-02T15:00:00+00:00",
             "market": "h2h",
-            "label": "Bournemouth",
-            "odds": 2.15,
-            "fair_probability": 0.43217286914765907,
+            "label": "Sunderland",
+            "odds": 2.0,
+            "fair_probability": 0.46539379474940334,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
             "result": "pending"
           }
         ],
-        "combined_odds": 2.15,
-        "joint_probability": 0.43217286914765907
+        "combined_odds": 2.0,
+        "joint_probability": 0.46539379474940334
       },
       {
         "kind": "value",
