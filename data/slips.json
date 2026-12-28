@@ -4387,9 +4387,9 @@
   },
   {
     "date": "2027-01-02",
-    "generated_at": "2026-12-28T01:25:10+00:00",
+    "generated_at": "2026-12-28T17:35:33+00:00",
     "stake": 20.0,
-    "fixture_count": 11,
+    "fixture_count": 12,
     "bets": [
       {
         "kind": "evens_banker",
@@ -4426,28 +4426,28 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 1.24, from Pinnacle and Betfair Exchange with the margin removed, so this is a -3.4% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.21 on the Betfair Exchange; 1.20 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 2.35, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.6% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 2.36 on the Betfair Exchange; 2.29 is that price after 5% commission, and the figures below use it.",
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "b8a1f873d3951ef7d81eac51e422e5e3",
+            "fixture_id": "abc1f8407d11fdad443f46c5e26ae3ed",
             "league_key": "soccer_epl",
             "league_short": "PL",
-            "home_team": "Arsenal",
-            "away_team": "Ipswich Town",
-            "kickoff": "2027-01-02T15:00:00+00:00",
+            "home_team": "Bournemouth",
+            "away_team": "Aston Villa",
+            "kickoff": "2027-01-02T17:30:00+00:00",
             "market": "h2h",
-            "label": "Arsenal",
-            "odds": 1.2,
-            "fair_probability": 0.8052713584351736,
+            "label": "Bournemouth",
+            "odds": 2.29,
+            "fair_probability": 0.4254975674299756,
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 1.21,
+            "quoted_odds": 2.36,
             "result": "pending"
           }
         ],
-        "combined_odds": 1.2,
-        "joint_probability": 0.8052713584351736
+        "combined_odds": 2.29,
+        "joint_probability": 0.4254975674299756
       },
       {
         "kind": "underdog_acca",
@@ -4489,16 +4489,32 @@
             "bookmaker": "skybet",
             "quoted_odds": null,
             "result": "pending"
+          },
+          {
+            "fixture_id": "c08b9c7c02b0505d0dfdbd15dbec618f",
+            "league_key": "soccer_england_league1",
+            "league_short": "L1",
+            "home_team": "Stockport County FC",
+            "away_team": "Burton Albion",
+            "kickoff": "2027-01-02T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Stockport County FC",
+            "odds": 1.22,
+            "fair_probability": 0.7324142252859157,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
           }
         ],
-        "combined_odds": 1.46,
-        "joint_probability": 0.5914473453721619
+        "combined_odds": 1.78,
+        "joint_probability": 0.4331844492581634
       }
     ]
   },
   {
     "date": "2027-01-03",
-    "generated_at": "2026-12-28T01:25:10+00:00",
+    "generated_at": "2026-12-28T17:35:33+00:00",
     "stake": 20.0,
     "fixture_count": 2,
     "bets": [
@@ -4508,7 +4524,7 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 1.93, from Pinnacle and Betfair Exchange with the margin removed, so this is a -4.3% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.90 on the Betfair Exchange; 1.85 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 1.92, from Pinnacle and Betfair Exchange with the margin removed, so this is a -4.3% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.88 on the Betfair Exchange; 1.84 is that price after 5% commission, and the figures below use it.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -4520,16 +4536,16 @@
             "kickoff": "2027-01-03T14:00:00+00:00",
             "market": "h2h",
             "label": "Chelsea",
-            "odds": 1.85,
-            "fair_probability": 0.5171914352551312,
+            "odds": 1.84,
+            "fair_probability": 0.5200451221862179,
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 1.9,
+            "quoted_odds": 1.88,
             "result": "pending"
           }
         ],
-        "combined_odds": 1.85,
-        "joint_probability": 0.5171914352551312
+        "combined_odds": 1.84,
+        "joint_probability": 0.5200451221862179
       }
     ]
   }
