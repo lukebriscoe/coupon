@@ -16,6 +16,7 @@ client binds its URL adapter from base_url, so the prefix is ignored.)
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import sys
 from datetime import date, datetime, timezone
@@ -29,9 +30,15 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 UK = ZoneInfo("Europe/London")
 
 
+class OutOfCredits(RuntimeError):
+    """The Odds API quota is spent. Not a bug: the live site should stay up."""
+
+
 def render(client, path: str, prefix: str) -> bytes:
     """Render one route exactly as the live app would serve it."""
     response = client.get(path, base_url=f"http://localhost{prefix}/")
+    if response.status_code == 429:
+        raise OutOfCredits(f"{path} returned 429 — the Odds API quota is spent.")
     if response.status_code != 200:
         raise RuntimeError(
             f"{path} returned {response.status_code} — refusing to publish a "
@@ -100,7 +107,17 @@ def main() -> int:
     target = date.fromisoformat(args.date) if args.date else None
     output = (PROJECT_ROOT / args.output).resolve()
 
-    written = build(output, args.prefix.rstrip("/"), target)
+    try:
+        written = build(output, args.prefix.rstrip("/"), target)
+    except OutOfCredits as e:
+        # Publishing nothing leaves yesterday's prices live, which beats an
+        # error page. Tell the workflow to skip the deploy and warn instead of
+        # failing: a failure email every day until the quota resets helps no one.
+        print(f"::warning::{e} Skipping the publish; the live site is unchanged.")
+        if github_output := os.environ.get("GITHUB_OUTPUT"):
+            with open(github_output, "a") as fh:
+                fh.write("skip_publish=true\n")
+        return 0
 
     print(f"Built {len(written)} pages into {output}")
     for path in written:

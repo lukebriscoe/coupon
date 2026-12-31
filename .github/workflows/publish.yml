@@ -10,11 +10,16 @@ name: Publish coupon
 # is 09:30 BST in summer and 08:30 GMT in winter — comfortably before a 15:00
 # kick-off either way.
 #
-# It also runs on weekdays. Odds move all week, and building only at the
-# weekend left the site showing Sunday's prices until the following Saturday
-# while looking perfectly current. Settlement is free on days with nothing
-# pending — it returns before making a request — so a weekday run costs only
-# the four odds credits.
+# It also runs midweek. Odds move all week, and building only at the weekend
+# left the site showing Sunday's prices until the following Saturday while
+# looking perfectly current. Settlement is free on days with nothing pending —
+# it returns before making a request — so a midweek run costs only the four
+# odds credits. It ran every weekday until December 2026, when the schedule as
+# a whole spent the free tier's 500 credits before the month was out;
+# Wednesday and Friday keep the prices fresh for about 80 fewer a month.
+#
+# If the quota is spent anyway, the build warns and skips the deploy instead
+# of failing, so the last good coupon stays live (see freeze.py).
 
 on:
   schedule:
@@ -39,7 +44,7 @@ on:
     - cron: '0 6 * * 0'
     - cron: '0 8 * * 0'
     - cron: '30 21 * * 0'
-    - cron: '0 7 * * 1-5'  # Weekdays — keep the weekend's prices fresh
+    - cron: '0 7 * * 3,5'  # Wednesday and Friday — keep the prices fresh
   workflow_dispatch:        # ...or run it by hand from the Actions tab
 
 permissions:
@@ -81,6 +86,7 @@ jobs:
         run: python -m football.settle
 
       - name: Build the static site
+        id: build
         run: python freeze.py --output _site --prefix /coupon
 
       - name: Commit the settled ledger
@@ -95,13 +101,28 @@ jobs:
             echo "Ledger unchanged."
           fi
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - if: steps.build.outputs.skip_publish != 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.build.outputs.skip_publish != 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+      # The Pages deploy fails now and then on GitHub's side ("Deployment
+      # failed, try again later", "Fetching artifact metadata failed") with a
+      # perfectly good artifact: six times in December 2026. One retry after a
+      # pause gets past most of those; a second failure still fails the run.
       - id: deployment
+        if: steps.build.outputs.skip_publish != 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before retrying the deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
