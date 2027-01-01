@@ -4387,7 +4387,7 @@
   },
   {
     "date": "2027-01-02",
-    "generated_at": "2026-12-28T17:35:33+00:00",
+    "generated_at": "2027-01-01T15:28:09+00:00",
     "stake": 20.0,
     "fixture_count": 12,
     "bets": [
@@ -4409,16 +4409,16 @@
             "kickoff": "2027-01-02T15:00:00+00:00",
             "market": "h2h",
             "label": "Sunderland",
-            "odds": 2.05,
-            "fair_probability": 0.45247446975648076,
+            "odds": 2.0,
+            "fair_probability": 0.468960359012715,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
             "result": "pending"
           }
         ],
-        "combined_odds": 2.05,
-        "joint_probability": 0.45247446975648076
+        "combined_odds": 2.0,
+        "joint_probability": 0.468960359012715
       },
       {
         "kind": "value",
@@ -4426,28 +4426,28 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 2.35, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.6% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 2.36 on the Betfair Exchange; 2.29 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 3.26, from Pinnacle and Betfair Exchange with the margin removed, so this is a -0.3% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs.",
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "abc1f8407d11fdad443f46c5e26ae3ed",
-            "league_key": "soccer_epl",
-            "league_short": "PL",
-            "home_team": "Bournemouth",
-            "away_team": "Aston Villa",
-            "kickoff": "2027-01-02T17:30:00+00:00",
+            "fixture_id": "b177e05c48833c136e845f4aa1fb115c",
+            "league_key": "soccer_england_league2",
+            "league_short": "L2",
+            "home_team": "Northampton Town",
+            "away_team": "Bristol Rovers",
+            "kickoff": "2027-01-02T15:00:00+00:00",
             "market": "h2h",
-            "label": "Bournemouth",
-            "odds": 2.29,
-            "fair_probability": 0.4254975674299756,
-            "price_source": "exchange",
-            "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 2.36,
+            "label": "Draw",
+            "odds": 3.25,
+            "fair_probability": 0.3066531950477144,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
             "result": "pending"
           }
         ],
-        "combined_odds": 2.29,
-        "joint_probability": 0.4254975674299756
+        "combined_odds": 3.25,
+        "joint_probability": 0.3066531950477144
       },
       {
         "kind": "underdog_acca",
@@ -4467,8 +4467,24 @@
             "kickoff": "2027-01-02T15:00:00+00:00",
             "market": "h2h",
             "label": "Arsenal",
-            "odds": 1.17,
-            "fair_probability": 0.7921647702722168,
+            "odds": 1.13,
+            "fair_probability": 0.8389077749753262,
+            "price_source": "skybet",
+            "bookmaker": "skybet",
+            "quoted_odds": null,
+            "result": "pending"
+          },
+          {
+            "fixture_id": "65fb374c9824e5fc73c075002d5bf2d9",
+            "league_key": "soccer_epl",
+            "league_short": "PL",
+            "home_team": "Brentford",
+            "away_team": "Crystal Palace",
+            "kickoff": "2027-01-02T15:00:00+00:00",
+            "market": "h2h",
+            "label": "Brentford",
+            "odds": 1.57,
+            "fair_probability": 0.5964499519258584,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
@@ -4483,8 +4499,8 @@
             "kickoff": "2027-01-02T15:00:00+00:00",
             "market": "h2h",
             "label": "Liverpool",
-            "odds": 1.25,
-            "fair_probability": 0.7466216216216217,
+            "odds": 1.2,
+            "fair_probability": 0.7743362831858408,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
@@ -4499,22 +4515,22 @@
             "kickoff": "2027-01-02T15:00:00+00:00",
             "market": "h2h",
             "label": "Stockport County FC",
-            "odds": 1.22,
-            "fair_probability": 0.7324142252859157,
+            "odds": 1.25,
+            "fair_probability": 0.7466216216216217,
             "price_source": "skybet",
             "bookmaker": "skybet",
             "quoted_odds": null,
             "result": "pending"
           }
         ],
-        "combined_odds": 1.78,
-        "joint_probability": 0.4331844492581634
+        "combined_odds": 2.66,
+        "joint_probability": 0.28927999382546926
       }
     ]
   },
   {
     "date": "2027-01-03",
-    "generated_at": "2026-12-28T17:35:33+00:00",
+    "generated_at": "2027-01-01T15:28:09+00:00",
     "stake": 20.0,
     "fixture_count": 2,
     "bets": [
@@ -4524,7 +4540,7 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 1.92, from Pinnacle and Betfair Exchange with the margin removed, so this is a -4.3% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.88 on the Betfair Exchange; 1.84 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 1.85, from Pinnacle and Betfair Exchange with the margin removed, so this is a -3.5% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.83 on the Betfair Exchange; 1.79 is that price after 5% commission, and the figures below use it.",
         "unavailable_reason": null,
         "legs": [
           {
@@ -4536,16 +4552,16 @@
             "kickoff": "2027-01-03T14:00:00+00:00",
             "market": "h2h",
             "label": "Chelsea",
-            "odds": 1.84,
-            "fair_probability": 0.5200451221862179,
+            "odds": 1.79,
+            "fair_probability": 0.5392163293484264,
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 1.88,
+            "quoted_odds": 1.83,
             "result": "pending"
           }
         ],
-        "combined_odds": 1.84,
-        "joint_probability": 0.5200451221862179
+        "combined_odds": 1.79,
+        "joint_probability": 0.5392163293484264
       }
     ]
   }
