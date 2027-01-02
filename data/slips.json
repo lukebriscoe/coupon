@@ -4530,7 +4530,7 @@
   },
   {
     "date": "2027-01-03",
-    "generated_at": "2027-01-01T15:28:09+00:00",
+    "generated_at": "2027-01-02T11:59:15+00:00",
     "stake": 20.0,
     "fixture_count": 2,
     "bets": [
@@ -4540,28 +4540,28 @@
         "stake": 5.0,
         "status": "pending",
         "returns": 0.0,
-        "note": "Least bad: nothing beats the sharp line today. Fair price 1.85, from Pinnacle and Betfair Exchange with the margin removed, so this is a -3.5% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 1.83 on the Betfair Exchange; 1.79 is that price after 5% commission, and the figures below use it.",
+        "note": "Least bad: nothing beats the sharp line today. Fair price 4.36, from Pinnacle and Betfair Exchange with the margin removed, so this is a -2.9% edge \u2014 the smallest loss on the card, shown so the ledger builds a fair record of how the value bet performs. Back at 4.40 on the Betfair Exchange; 4.23 is that price after 5% commission, and the figures below use it.",
         "unavailable_reason": null,
         "legs": [
           {
-            "fixture_id": "6776264263d5e568f589adf3611aea7b",
+            "fixture_id": "71ae98755d91051c7f0644ef3f811520",
             "league_key": "soccer_epl",
             "league_short": "PL",
-            "home_team": "Chelsea",
-            "away_team": "Newcastle United",
-            "kickoff": "2027-01-03T14:00:00+00:00",
+            "home_team": "Manchester City",
+            "away_team": "Tottenham Hotspur",
+            "kickoff": "2027-01-03T16:30:00+00:00",
             "market": "h2h",
-            "label": "Chelsea",
-            "odds": 1.79,
-            "fair_probability": 0.5392163293484264,
+            "label": "Draw",
+            "odds": 4.23,
+            "fair_probability": 0.22947148371732923,
             "price_source": "exchange",
             "bookmaker": "betfair_ex_uk",
-            "quoted_odds": 1.83,
+            "quoted_odds": 4.4,
             "result": "pending"
           }
         ],
-        "combined_odds": 1.79,
-        "joint_probability": 0.5392163293484264
+        "combined_odds": 4.23,
+        "joint_probability": 0.22947148371732923
       }
     ]
   }
